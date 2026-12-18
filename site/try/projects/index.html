@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Try: project list layout</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="try.css" />
+    <style>.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.list a{display:grid;grid-template-columns:3rem 1fr;gap:.25rem 1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}.list b{font-weight:800;font-size:1.25rem}.list span{grid-column:2;color:var(--dim);font-size:1rem}.list i{font-style:normal;color:var(--pink);font-weight:700;font-variant-numeric:tabular-nums}.list a:hover b{color:var(--pink)}</style>
+    <script>(function(){try{var q=new URLSearchParams(location.search).get('theme'),s=q||sessionStorage.getItem('try-theme');if(q)sessionStorage.setItem('try-theme',q);if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s)}catch(e){}})();</script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top"><a class="name" href="/">Jonas Kuiler</a><span>Round 1</span></header>
+      <main>
+        <h1 class="hook" style="padding-bottom:3rem"><span class="now">Project list layout</span></h1>
+        <ul class="list">
+          <li><a href="01/"><i>01</i><b>Fold</b><span>Title and first sentence. Tap to open the rest.</span></a></li>
+          <li><a href="02/"><i>02</i><b>Poster</b><span>Every project gets a headline-size title.</span></a></li>
+          <li><a href="03/"><i>03</i><b>Pull line</b><span>One sentence of yours set large, the story under it.</span></a></li>
+          <li><a href="04/"><i>04</i><b>Swipe</b><span>One project per panel. Swipe sideways through them.</span></a></li>
+          <li><a href="05/"><i>05</i><b>Switcher</b><span>Five names up top. One project on screen at a time.</span></a></li>
+          <li><a href="06/"><i>06</i><b>Drawings</b><span>A small line drawing shows how each project works.</span></a></li>
+          <li><a href="07/"><i>07</i><b>Spine</b><span>One line runs down the list, with a marker per project.</span></a></li>
+          <li><a href="08/"><i>08</i><b>Bands</b><span>Each project sits on its own full-width band.</span></a></li>
+        </ul>
+      </main>
+      <footer class="legal"></footer>
+    </div>
+  </body>
+</html>
