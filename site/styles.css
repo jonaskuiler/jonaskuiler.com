@@ -167,6 +167,21 @@ p {
   font-size: 1rem;
 }
 
+/* Brand names under the cases */
+.brands {
+  grid-column: -2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 3rem;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  color: var(--dim);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
 /* Prototype sprint */
 .price {
   margin-bottom: 1.25rem;
