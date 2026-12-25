@@ -9,6 +9,25 @@
   const nl = new Intl.NumberFormat("nl-NL");
   const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 
+
+  /* ---------- WhatsApp: one place for the number ---------- */
+  // Put the number on <html data-whatsapp="316…"> (country code, digits only).
+  // While it is empty the buttons keep opening a mail.
+
+  const whatsapp = (root.dataset.whatsapp || "").replace(/\D/g, "");
+  if (whatsapp) {
+    const fields = "\n\nWat ik wil maken:\nVoor wie:\nWanneer het af moet:";
+    const texts = {
+      idee: "Hoi Jonas, ik heb een idee." + fields,
+      dag: "Hoi Jonas, ik wil beginnen met één dag verkennen." + fields,
+    };
+    document.querySelectorAll("a[data-chat]").forEach((a) => {
+      a.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texts[a.dataset.chat] || texts.idee)}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+
   /* ---------- Movement: pixels travelled become steps ---------- */
 
   const PX_PER_STEP = 24;
