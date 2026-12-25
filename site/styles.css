@@ -1,18 +1,19 @@
 @font-face {
-  font-family: "Archivo";
+  font-family: "Golos Text";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("fonts/archivo-latin.woff2") format("woff2");
+  src: url("fonts/golos-text-latin.woff2") format("woff2");
 }
 
 :root {
   color-scheme: dark;
-  --ground: #07091c;
-  --ink: #f3f5ff;
-  --dim: #b4bce0;
-  --rule: rgba(180, 188, 224, 0.28);
-  --pink: #ff2e9a;
+  /* House style: the black and white of the JK mark. No other colour. */
+  --ground: #16161d;
+  --ink: #fff;
+  --dim: #b9b9c4;
+  --rule: rgba(255, 255, 255, 0.28);
+  --accent: #fff;
   --gutter: clamp(20px, 4.5vw, 72px);
   --measure: 36rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -29,7 +30,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scrollbar-color: var(--pink) var(--ground);
+  scrollbar-color: var(--accent) var(--ground);
   scroll-padding-top: 2rem;
 }
 
@@ -37,7 +38,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -46,12 +47,12 @@ body {
 }
 
 ::selection {
-  background: var(--pink);
+  background: var(--accent);
   color: var(--ground);
 }
 
 a {
-  color: var(--pink);
+  color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -61,7 +62,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--pink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -86,7 +87,7 @@ ul {
   top: -4rem;
   z-index: 5;
   padding: 0.5rem 0.9rem;
-  background: var(--pink);
+  background: var(--accent);
   color: var(--ground);
   font-weight: 700;
   text-decoration: none;
@@ -110,9 +111,9 @@ ul {
     linear-gradient(
       176deg,
       transparent 30%,
-      rgba(110, 16, 140, 0.5) 44%,
-      var(--pink) 53%,
-      rgba(110, 16, 140, 0.5) 61%,
+      rgba(255, 255, 255, 0.22) 44%,
+      rgba(255, 255, 255, 0.8) 53%,
+      rgba(255, 255, 255, 0.22) 61%,
       transparent 76%
     ),
     var(--ground);
@@ -124,10 +125,10 @@ ul {
   inset: 0 0 auto;
   z-index: 2;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.75rem var(--gutter);
+  padding: 1.25rem var(--gutter);
   font-size: 1rem;
 }
 
@@ -137,7 +138,7 @@ ul {
 }
 
 .top a:hover {
-  color: var(--pink);
+  color: var(--dim);
 }
 
 .name {
@@ -147,11 +148,10 @@ ul {
   text-decoration: none;
 }
 
-.name::before {
-  content: "";
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--pink);
+.name img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
 /* Hero */
@@ -172,8 +172,8 @@ ul {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to bottom, rgba(7, 9, 28, 0.82), rgba(7, 9, 28, 0) 34%),
-    linear-gradient(to top, var(--ground), rgba(7, 9, 28, 0.45) 30%, rgba(7, 9, 28, 0) 62%);
+    linear-gradient(to bottom, rgba(22, 22, 29, 0.82), rgba(22, 22, 29, 0) 34%),
+    linear-gradient(to top, var(--ground) 8%, rgba(22, 22, 29, 0.72) 38%, rgba(22, 22, 29, 0) 72%);
 }
 
 .hook {
@@ -224,10 +224,32 @@ ul {
 }
 
 /* Everything between hero and contact */
-.ground {
+.ground,
+.page {
+  --ground: #fff;
+  --ink: #16161d;
+  --dim: #5d5d69;
+  --rule: rgba(22, 22, 29, 0.2);
+  --accent: #16161d;
   position: relative;
   background: var(--ground);
-  border-top: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.ground a,
+.page a {
+  color: var(--ink);
+}
+
+.ground a:hover,
+.page a:hover {
+  color: var(--dim);
+}
+
+.ground ::selection,
+.page ::selection {
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .title,
@@ -262,13 +284,13 @@ ul {
   border-top: 1px solid var(--rule);
 }
 
-/* The rule turns pink from the left when a case is pointed at. */
+/* The rule darkens from the left when a case is pointed at. */
 .case::before {
   content: "";
   position: absolute;
   inset: -1px 0 auto;
   height: 1px;
-  background: var(--pink);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.7s var(--ease);
@@ -280,7 +302,7 @@ ul {
 }
 
 .num {
-  color: var(--pink);
+  color: var(--accent);
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -310,9 +332,139 @@ ul {
   margin-top: 1.15em;
 }
 
-.live strong {
-  color: var(--pink);
+/* Each case has one small thing to do. A plate: 1px edge, square corners. */
+.demo {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--ink);
+}
+
+.demo[hidden] {
+  display: none;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.cap > :last-child {
+  flex: none;
+  color: var(--dim);
+}
+
+/* Rave to Save: your own count */
+.count {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.75rem;
+}
+
+.count .n {
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-weight: calc(640 + var(--energy) * 260);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.bar {
+  height: 0.5rem;
+  margin-top: 0.75rem;
+  background: var(--rule);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Proefrit: the car drives as you scroll */
+.road::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 26%;
+  border-top: 2px dashed var(--ink);
+}
+
+.spot {
+  position: absolute;
+  bottom: calc(26% + 1.1rem);
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--ink);
+  background: var(--ground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transform: translateX(-50%);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.spot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 1.1rem;
+  border-left: 1px solid var(--ink);
+}
+
+.spot.on {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.car {
+  position: absolute;
+  left: 0;
+  bottom: calc(26% - 0.45rem);
+  width: 1.9rem;
+  height: 0.9rem;
+  margin-left: -0.95rem;
+  background: var(--ink);
+}
+
+/* Legacy: decisions hidden in the old system */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--ground);
+}
+
+.cells span {
+  background: var(--rule);
+  transition: background 0.5s;
+}
+
+.cells span.on {
+  background: var(--ink);
 }
 
 /* Brand names: one line that keeps moving, faster when you do. */
@@ -361,7 +513,7 @@ ul {
   width: 0.22em;
   height: 0.22em;
   margin: 0 0.55em;
-  background: var(--pink);
+  background: var(--accent);
 }
 
 @keyframes slide {
@@ -445,8 +597,8 @@ ul {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to bottom, var(--ground), rgba(7, 9, 28, 0) 30%),
-    linear-gradient(to top, var(--ground), rgba(7, 9, 28, 0.5) 34%, rgba(7, 9, 28, 0) 66%);
+    linear-gradient(to bottom, var(--ground), rgba(22, 22, 29, 0) 30%),
+    linear-gradient(to top, var(--ground) 12%, rgba(22, 22, 29, 0.74) 55%, rgba(22, 22, 29, 0) 88%);
 }
 
 .contact h2 {
@@ -471,18 +623,25 @@ ul {
   text-transform: uppercase;
 }
 
-.mail a {
-  color: var(--ink);
-  text-decoration: none;
-  background: linear-gradient(var(--pink), var(--pink)) left bottom / 0 0.06em no-repeat;
-  transition:
-    background-size 0.7s var(--ease),
-    color 0.3s;
+.mail-to {
+  margin-top: 1.25rem;
+  font-size: clamp(1.375rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
-.mail a:hover,
-.mail a:focus-visible {
-  background-size: 100% 0.06em;
+.mail-to a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 0.07em no-repeat;
+  transition: background-size 0.7s var(--ease);
+}
+
+.mail-to a:hover,
+.mail-to a:focus-visible {
+  background-size: 0 0.07em;
+  background-position: right bottom;
 }
 
 .next {
@@ -514,7 +673,7 @@ ul {
   gap: 0.6rem;
   padding: 0.45rem 0.75rem;
   border: 1px solid var(--ink);
-  background: rgba(7, 9, 28, 0.94);
+  background: rgba(22, 22, 29, 0.94);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 700;
@@ -537,14 +696,14 @@ ul {
 }
 
 .meter:hover {
-  color: var(--ink);
-  border-color: var(--pink);
+  color: var(--ground);
+  background: var(--ink);
 }
 
 .meter .dot {
   width: 0.5rem;
   height: 0.5rem;
-  background: var(--pink);
+  background: var(--accent);
   transform: scale(calc(0.7 + var(--energy) * 0.9));
 }
 
@@ -605,7 +764,7 @@ ul {
   }
 
   .case::before,
-  .mail a {
+  .mail-to a {
     transition: none;
   }
 }
@@ -654,10 +813,8 @@ ul {
 
 /* 404 */
 .page {
-  position: relative;
   min-height: 100vh;
   padding: 0 var(--gutter);
-  background: var(--ground);
 }
 
 .page .top {
@@ -682,7 +839,7 @@ ul {
     --ground: #fff;
     --ink: #000;
     --dim: #333;
-    --pink: #000;
+    --accent: #000;
   }
 
   .fx,

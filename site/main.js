@@ -59,10 +59,10 @@
   const stepEls = document.querySelectorAll("[data-steps]");
   const euroEls = document.querySelectorAll("[data-euro]");
   const meter = document.querySelector("[data-meter]");
-  const live = document.querySelector("[data-live]");
+  const bar = document.querySelector("[data-bar]");
   const hint = document.querySelector("[data-hint]");
 
-  if (live) live.hidden = false;
+  document.querySelectorAll("[data-demo]").forEach((el) => (el.hidden = false));
   if (hint) hint.hidden = false;
 
   const showSteps = () => {
@@ -73,8 +73,156 @@
     stepEls.forEach((el) => (el.textContent = text));
     const money = euro.format(steps / STEPS_PER_EURO);
     euroEls.forEach((el) => (el.textContent = money));
+    if (bar) bar.style.transform = `scaleX(${(steps % STEPS_PER_EURO) / STEPS_PER_EURO})`;
     if (meter && meter.hidden) meter.hidden = false;
+    findBySteps();
   };
+
+  /* ---------- Woov: friends moving over a festival site ---------- */
+
+  const woov = (() => {
+    const box = document.querySelector('[data-demo="woov"]');
+    const canvas = box && box.querySelector("canvas");
+    const ctx = canvas && canvas.getContext("2d");
+    if (!ctx) return () => {};
+    const near = box.querySelector("[data-near]");
+    const SITE_WIDTH_M = 300;
+    const friends = ["Sam", "Noor", "Daan", "Lotte"].map((name, i) => ({ name, seed: 1.7 + i * 2.31 }));
+    const places = [
+      { label: "Main", x: 0.06, y: 0.12, w: 0.3, h: 0.3 },
+      { label: "Tent", x: 0.66, y: 0.5, w: 0.26, h: 0.36 },
+      { label: "Bar", x: 0.44, y: 0.1, w: 0.14, h: 0.18 },
+    ];
+    const me = { x: 0.5, y: 0.72 };
+    let shown = "";
+
+    const place = (e) => {
+      const r = canvas.getBoundingClientRect();
+      me.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      me.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    };
+    canvas.addEventListener("pointermove", place);
+    canvas.addEventListener("pointerdown", place);
+
+    return (t) => {
+      const r = canvas.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(r.width * dpr);
+      const h = Math.round(r.height * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ink = "#16161d";
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = dpr;
+      ctx.strokeStyle = "rgba(22, 22, 29, 0.35)";
+      ctx.fillStyle = "rgba(22, 22, 29, 0.55)";
+      ctx.font = `600 ${11 * dpr}px "Golos Text", sans-serif`;
+      ctx.textBaseline = "top";
+      places.forEach((p) => {
+        ctx.strokeRect(p.x * w, p.y * h, p.w * w, p.h * h);
+        ctx.fillText(p.label, p.x * w + 6 * dpr, p.y * h + 6 * dpr);
+      });
+
+      let best = null;
+      friends.forEach((f) => {
+        // Slow wandering, the same every time for a given moment.
+        f.x = 0.5 + 0.4 * Math.sin(t * 0.21 + f.seed) * Math.cos(t * 0.13 + f.seed * 2.0);
+        f.y = 0.5 + 0.36 * Math.sin(t * 0.17 + f.seed * 1.3) * Math.cos(t * 0.09 + f.seed);
+        const d = Math.hypot((f.x - me.x) * SITE_WIDTH_M, ((f.y - me.y) * SITE_WIDTH_M * h) / w);
+        if (!best || d < best.d) best = { f, d };
+      });
+
+      ctx.strokeStyle = ink;
+      ctx.beginPath();
+      ctx.moveTo(me.x * w, me.y * h);
+      ctx.lineTo(best.f.x * w, best.f.y * h);
+      ctx.stroke();
+
+      ctx.fillStyle = ink;
+      friends.forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(f.x * w, f.y * h, 4 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText(f.name, f.x * w + 8 * dpr, f.y * h - 5 * dpr);
+      });
+
+      // You: a square, like the counter in the corner.
+      ctx.fillRect(me.x * w - 6 * dpr, me.y * h - 6 * dpr, 12 * dpr, 12 * dpr);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(me.x * w - 2 * dpr, me.y * h - 2 * dpr, 4 * dpr, 4 * dpr);
+
+      const text = `${best.f.name} is ${Math.round(best.d)} meter verderop`;
+      if (text !== shown) {
+        shown = text;
+        near.textContent = text;
+      }
+    };
+  })();
+
+  /* ---------- Proefrit: the agent speaks as you pass ---------- */
+
+  const rit = (() => {
+    const box = document.querySelector('[data-demo="rit"]');
+    if (!box) return () => {};
+    const car = box.querySelector("[data-car]");
+    const say = box.querySelector("[data-say]");
+    const spots = [...box.querySelectorAll(".spot")];
+    const lines = [
+      { at: 0.22, text: "“Hier past een week boodschappen in.”" },
+      { at: 0.52, text: "“De auto remt zelf als er iemand oversteekt.”" },
+      { at: 0.82, text: "“Vanaf hier houdt hij zelf afstand.”" },
+    ];
+    let shown = null;
+
+    return () => {
+      const r = box.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      // The drive runs while the panel crosses the middle of the screen.
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.7)));
+      car.style.left = `${4 + p * 92}%`;
+      const x = 0.04 + p * 0.92;
+      const hit = lines.findIndex((line) => Math.abs(line.at - x) < 0.09);
+      if (hit === shown) return;
+      shown = hit;
+      spots.forEach((spot, i) => spot.classList.toggle("on", i === hit));
+      say.textContent = hit < 0 ? "Scroll om te rijden" : lines[hit].text;
+    };
+  })();
+
+  /* ---------- Legacy: find the decisions hidden in the old system ---------- */
+
+  const cellBox = document.querySelector("[data-cells]");
+  const foundEl = document.querySelector("[data-found]");
+  const cells = [];
+  let found = 0;
+
+  const find = (cell) => {
+    if (!cell || cell.classList.contains("on")) return;
+    cell.classList.add("on");
+    found += 1;
+    foundEl.textContent = found;
+  };
+
+  if (cellBox && foundEl) {
+    for (let i = 0; i < 40; i += 1) cells.push(cellBox.appendChild(document.createElement("span")));
+    const touch = (e) => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      if (el && el.parentNode === cellBox) find(el);
+    };
+    cellBox.addEventListener("pointermove", touch);
+    cellBox.addEventListener("pointerdown", touch);
+  }
+
+  // Moving anywhere on the page digs too: one decision per 60 steps, in a fixed scattered order.
+  function findBySteps() {
+    if (!cells.length) return;
+    const due = Math.min(cells.length, Math.floor(steps / 60));
+    for (let i = 0; i < due; i += 1) find(cells[(i * 17 + 5) % cells.length]);
+  }
 
   /* ---------- Entrances ---------- */
 
@@ -215,15 +363,16 @@
       b *= 0.5 + 0.95 * streak;
       b *= 0.8 + 0.75 * energy + 0.25 * near;
 
-      vec3 navy = vec3(0.027, 0.035, 0.110);
-      vec3 violet = vec3(0.34, 0.04, 0.46);
-      vec3 pink = vec3(1.0, 0.18, 0.604);
-      vec3 hot = vec3(1.0, 0.86, 0.93);
+      // House style: only the black and white of the JK mark.
+      vec3 ground = vec3(0.086, 0.086, 0.114);
+      vec3 haze = vec3(0.30, 0.30, 0.34);
+      vec3 light = vec3(0.66, 0.66, 0.70);
+      vec3 hot = vec3(1.0);
 
-      vec3 col = navy;
-      col += violet * smoothstep(0.0, 0.55, b) * 0.6;
-      col = mix(col, pink, smoothstep(0.22, 1.0, b));
-      col = mix(col, hot, smoothstep(1.05, 1.7, b) * 0.85);
+      vec3 col = ground;
+      col += haze * smoothstep(0.0, 0.55, b) * 0.6;
+      col = mix(col, light, smoothstep(0.22, 1.0, b));
+      col = mix(col, hot, smoothstep(1.0, 1.6, b) * 0.75);
 
       // Grain, so the gradients never band.
       col += (hash(gl_FragCoord.xy + fract(time) * 91.0) - 0.5) * 0.035;
@@ -325,6 +474,8 @@
 
     showSteps();
     fill();
+    woov(now / 1000);
+    rit();
 
     if (!calm.matches) {
       const rounded = Math.round(energy * 50) / 50;

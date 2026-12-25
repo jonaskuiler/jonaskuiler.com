@@ -8,7 +8,7 @@
       name="description"
       content="Ik bouw interactieve ervaringen met AI en techniek, voor studio’s, bureaus en kleine bedrijven met grote ideeën."
     />
-    <meta name="theme-color" content="#07091c" />
+    <meta name="theme-color" content="#16161d" />
     <link rel="canonical" href="https://www.jonaskuiler.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jonaskuiler.com/" />
@@ -18,7 +18,7 @@
       content="Ik bouw interactieve ervaringen met AI en techniek, voor studio’s, bureaus en kleine bedrijven met grote ideeën."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script>
       // Motion is only switched on when scripts run, so the page reads fine without them.
@@ -30,8 +30,8 @@
     <a class="skip" href="#werk">Naar het werk</a>
 
     <header class="top">
-      <a class="name" href="/">Jonas Kuiler</a>
-      <a href="mailto:mail@jonaskuiler.com">Mail me</a>
+      <a class="name" href="/"><img src="logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
+      <a href="#contact">Contact</a>
     </header>
 
     <main>
@@ -57,6 +57,16 @@
                 <div class="head">
                   <h3>Rave to Save</h3>
                   <p class="meta">Desperados, met Robot Kittens</p>
+                  <div class="demo" data-demo="rave" hidden>
+                    <div class="stage count">
+                      <p class="n" data-steps>0</p>
+                      <div class="bar" aria-hidden="true"><span data-bar></span></div>
+                    </div>
+                    <p class="cap">
+                      <span>Jouw stappen op deze pagina</span>
+                      <span data-euro>€0,00</span>
+                    </p>
+                  </div>
                 </div>
                 <div class="copy">
                   <p>
@@ -65,11 +75,6 @@
                     en telefoons telden elke stap en stuurden die naar mijn server. Die zette een
                     hele dansvloer om in live cijfers op de grote schermen van de club. Hoe harder
                     er gedanst werd, hoe meer het opbracht.
-                  </p>
-                  <p class="live" data-live hidden>
-                    Deze pagina telt net zo. Jij staat op
-                    <strong data-steps>0</strong> stappen, goed voor
-                    <strong data-euro>€0,00</strong>.
                   </p>
                 </div>
               </article>
@@ -81,6 +86,13 @@
                 <div class="head">
                   <h3>Woov</h3>
                   <p class="meta">5.000 gebruikers bij de lancering op Soenda</p>
+                  <div class="demo" data-demo="woov" hidden>
+                    <div class="stage"><canvas aria-hidden="true"></canvas></div>
+                    <p class="cap">
+                      <span data-near>Beweeg over de kaart</span>
+                      <span>Voorbeeld</span>
+                    </p>
+                  </div>
                 </div>
                 <div class="copy">
                   <p>
@@ -100,6 +112,18 @@
                 <div class="head">
                   <h3>Een proefrit die de auto uitlegt</h3>
                   <p class="meta">Voice agent voor een automerk, met Robot Kittens</p>
+                  <div class="demo" data-demo="rit" hidden>
+                    <div class="stage road" aria-hidden="true">
+                      <span class="spot" style="left: 22%">Supermarkt</span>
+                      <span class="spot" style="left: 52%">School</span>
+                      <span class="spot" style="left: 82%">Snelweg</span>
+                      <span class="car" data-car></span>
+                    </div>
+                    <p class="cap">
+                      <span data-say>Scroll om te rijden</span>
+                      <span>Voorbeeld</span>
+                    </p>
+                  </div>
                 </div>
                 <div class="copy">
                   <p>
@@ -117,6 +141,13 @@
                 <div class="head">
                   <h3>Legacy opnieuw gebouwd</h3>
                   <p class="meta">Website en portaal van een Nederlands ontwikkelingsfonds</p>
+                  <div class="demo" data-demo="legacy" hidden>
+                    <div class="stage cells" data-cells aria-hidden="true"></div>
+                    <p class="cap">
+                      <span><span data-found>0</span> van 40 beslissingen teruggevonden</span>
+                      <span>Voorbeeld</span>
+                    </p>
+                  </div>
                 </div>
                 <div class="copy">
                   <p>
@@ -195,13 +226,11 @@
       <section class="contact" aria-labelledby="contact">
         <h2 id="contact">Contact</h2>
         <p class="avail">Ik ben per direct beschikbaar.</p>
-        <p class="mail">
-          <a href="mailto:mail@jonaskuiler.com">Mail me je idee.</a>
+        <p class="mail">Wat wil je maken?</p>
+        <p class="mail-to">
+          <a href="mailto:mail@jonaskuiler.com">mail@jonaskuiler.com</a>
         </p>
-        <p class="next">
-          Een paar zinnen is genoeg: wat je wilt maken en voor wie. Daarna gaan we ontzettend
-          bellen.
-        </p>
+        <p class="next">Een paar zinnen is genoeg. Daarna gaan we ontzettend bellen.</p>
       </section>
     </main>
 
