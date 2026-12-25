@@ -131,11 +131,11 @@
         canvas.width = w;
         canvas.height = h;
       }
-      const ink = "#16161d";
+      const ink = "#22d4ff";
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = dpr;
-      ctx.strokeStyle = "rgba(22, 22, 29, 0.35)";
-      ctx.fillStyle = "rgba(22, 22, 29, 0.55)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
       ctx.font = `600 ${11 * dpr}px "Golos Text", sans-serif`;
       ctx.textBaseline = "top";
       places.forEach((p) => {
@@ -159,6 +159,8 @@
       ctx.stroke();
 
       ctx.fillStyle = ink;
+      ctx.shadowColor = ink;
+      ctx.shadowBlur = 14 * dpr;
       friends.forEach((f) => {
         ctx.beginPath();
         ctx.arc(f.x * w, f.y * h, 4 * dpr, 0, Math.PI * 2);
@@ -167,8 +169,11 @@
       });
 
       // You: a square, like the counter in the corner.
+      ctx.fillStyle = "#ff8a1f";
+      ctx.shadowColor = "#ff8a1f";
       ctx.fillRect(me.x * w - 6 * dpr, me.y * h - 6 * dpr, 12 * dpr, 12 * dpr);
-      ctx.fillStyle = "#fff";
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#07070c";
       ctx.fillRect(me.x * w - 2 * dpr, me.y * h - 2 * dpr, 4 * dpr, 4 * dpr);
 
       const text = `${best.f.name} is ${Math.round(best.d)} meter verderop`;
@@ -369,27 +374,30 @@
       float near = exp(-pow((uv.x - mouse.x) * aspect * 1.7, 2.0)) * mouse.z;
       float pull = (mouse.y - 0.5) * 0.55 * near;
 
-      float b = 0.0;
-      b += band(y, 0.50 + pull, 0.150) * 0.80;
-      b += band(y, 0.41 + pull * 0.7, 0.030) * 1.00;
-      b += band(y, 0.63 + pull * 0.5, 0.018) * 0.70;
-      b += band(y, 0.27 + pull * 0.3, 0.010) * 0.45;
+      // Glowing bands: amber, gold and red against cyan.
+      vec3 amber = vec3(1.0, 0.54, 0.12);
+      vec3 gold = vec3(1.0, 0.83, 0.42);
+      vec3 cyan = vec3(0.13, 0.83, 1.0);
+      vec3 red = vec3(1.0, 0.23, 0.18);
+
+      vec3 glow = vec3(0.0);
+      glow += amber * band(y, 0.52 + pull, 0.110) * 0.75;
+      glow += gold * band(y, 0.43 + pull * 0.7, 0.026) * 1.00;
+      glow += cyan * band(y, 0.66 + pull * 0.5, 0.030) * 0.90;
+      glow += red * band(y, 0.30 + pull * 0.3, 0.060) * 0.55;
+      glow += cyan * band(y, 0.20 + pull * 0.2, 0.010) * 0.60;
+      glow += gold * band(y, 0.80, 0.008) * 0.45;
 
       // Sideways streaks inside the light.
       float streak = fbm(vec2(x * 0.3 + time * 1.3, y * 34.0));
-      b *= 0.5 + 0.95 * streak;
-      b *= 0.8 + 0.75 * energy + 0.25 * near;
+      glow *= 0.45 + 0.95 * streak;
+      glow *= 0.8 + 0.75 * energy + 0.25 * near;
 
-      // House style: only the black and white of the JK mark.
-      vec3 ground = vec3(0.086, 0.086, 0.114);
-      vec3 haze = vec3(0.30, 0.30, 0.34);
-      vec3 light = vec3(0.66, 0.66, 0.70);
-      vec3 hot = vec3(1.0);
-
-      vec3 col = ground;
-      col += haze * smoothstep(0.0, 0.55, b) * 0.6;
-      col = mix(col, light, smoothstep(0.22, 1.0, b));
-      col = mix(col, hot, smoothstep(1.0, 1.6, b) * 0.75);
+      vec3 ground = vec3(0.027, 0.027, 0.047);
+      vec3 col = ground + glow;
+      // The brightest cores burn toward white.
+      float peak = max(glow.r, max(glow.g, glow.b));
+      col = mix(col, vec3(1.0), smoothstep(1.0, 1.7, peak) * 0.6);
 
       // Grain, so the gradients never band.
       col += (hash(gl_FragCoord.xy + fract(time) * 91.0) - 0.5) * 0.035;
