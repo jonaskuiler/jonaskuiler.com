@@ -60,10 +60,8 @@
   const euroEls = document.querySelectorAll("[data-euro]");
   const meter = document.querySelector("[data-meter]");
   const bar = document.querySelector("[data-bar]");
-  const hint = document.querySelector("[data-hint]");
 
   document.querySelectorAll("[data-demo]").forEach((el) => (el.hidden = false));
-  if (hint) hint.hidden = false;
 
   const showSteps = () => {
     const now = Math.floor(travelled / PX_PER_STEP);

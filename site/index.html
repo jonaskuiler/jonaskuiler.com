@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jonas Kuiler · Developer voor interactieve ervaringen</title>
+    <title>Jonas Kuiler · Apps, live data en voice agents, van idee tot live</title>
     <meta
       name="description"
-      content="Ik bouw interactieve ervaringen met AI en techniek, voor studio’s, bureaus en kleine bedrijven met grote ideeën."
+      content="Ik bouw apps, live data en voice agents voor studio’s, bureaus en kleine bedrijven. Eén dag verkennen kost €1.000. Na elke stap beslis je of je doorgaat."
     />
     <meta name="theme-color" content="#16161d" />
     <link rel="canonical" href="https://www.jonaskuiler.com/" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Jonas Kuiler" />
     <meta
       property="og:description"
-      content="Ik bouw interactieve ervaringen met AI en techniek, voor studio’s, bureaus en kleine bedrijven met grote ideeën."
+      content="Ik bouw apps, live data en voice agents voor studio’s, bureaus en kleine bedrijven. Eén dag verkennen kost €1.000. Na elke stap beslis je of je doorgaat."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -31,23 +31,47 @@
 
     <header class="top">
       <a class="name" href="/"><img src="logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
-      <a href="#contact">Contact</a>
+      <a href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee%20in%20drie%20zinnen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Beschrijf je idee</a>
     </header>
 
     <main>
       <section class="hero">
         <h1 class="hook">
-          <span class="then">Voor studio’s, bureaus en kleine bedrijven met grote ideeën.</span>
           <span class="now">
-            <span class="line"><span>Ik bouw</span></span>
-            <span class="line"><span>tot het</span></span>
-            <span class="line"><span>werkt.</span></span>
+            <span class="line"><span>Begin met</span></span>
+            <span class="line"><span>één dag.</span></span>
           </span>
+          <span class="then">Beslis daarna of je doorgaat.</span>
         </h1>
-        <p class="hint" data-hint hidden>Beweeg. Deze pagina telt elke stap.</p>
+        <p class="lead">
+          Een vaag idee is genoeg. Eén dag verkennen kost €1.000, drie dagen later staat er een
+          werkend prototype voor €3.000. Ik bouw voor studio’s, bureaus en kleine bedrijven, tot
+          het werkt.
+        </p>
+        <p class="cta">
+          <a class="btn" href="mailto:mail@jonaskuiler.com?subject=E%C3%A9n%20dag%20verkennen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Begin met één dag verkennen</a>
+          <span class="note">€1.000, vaste prijs. Ik ben per direct beschikbaar.</span>
+        </p>
       </section>
 
       <div class="ground">
+        <section class="say why" aria-labelledby="why">
+          <h2 class="big" id="why" data-fill>In de test werkte het. Toen liep het festival vol.</h2>
+          <div class="copy cols">
+            <p>
+              In vijftien jaar zag ik het steeds: het idee is zelden het probleem. Het afmaken wel.
+              Een demo werkt op kantoor. De echte toets is een volle dansvloer, een rijdende auto
+              of een systeem vol oude beslissingen.
+            </p>
+            <p>
+              Daar bouw ik voor. Ik maak een eerste versie, zet hem bij echte gebruikers en bouw
+              door tot hij het houdt. AI is daarbij mijn gereedschap. Ik stuur de agents aan en
+              controleer wat ze maken. Zo bouw ik alleen wat vroeger een team vroeg, binnen het
+              budget dat er is.
+            </p>
+          </div>
+        </section>
+
         <section class="work" id="werk" aria-labelledby="work">
           <h2 class="title" id="work" data-reveal>Werk</h2>
           <ol class="cases">
@@ -56,7 +80,7 @@
                 <span class="num" aria-hidden="true">01</span>
                 <div class="head">
                   <h3>Rave to Save</h3>
-                  <p class="meta">Desperados, met Robot Kittens</p>
+                  <p class="meta">Desperados, met Robot Kittens · 2022</p>
                   <div class="demo" data-demo="rave" hidden>
                     <div class="stage count">
                       <p class="n" data-steps>0</p>
@@ -69,19 +93,13 @@
                   </div>
                 </div>
                 <div class="copy">
-                  <p>
-                    Desperados wilde het nachtleven redden met dansen: elke 1.000 stappen leverde
-                    €1 op. Ik maakte van een dansende menigte live data. Polsbandjes met sensoren
-                    en telefoons telden elke stap en stuurden die naar mijn server. Die zette een
-                    hele dansvloer om in live cijfers op de grote schermen van de club. Hoe harder
-                    er gedanst werd, hoe meer het opbracht.
-                  </p>
+                  <p>Desperados wilde met dansen geld ophalen voor het nachtleven: elke 1.000 stappen was €1. Ik bouwde de server die een hele dansvloer telde. Polsbandjes en telefoons stuurden elke stap door. De schermen in de club lieten live zien wat de zaal ophaalde. Hoe harder de zaal danste, hoe meer het opbracht.</p>
                 </div>
               </article>
             </li>
 
             <li>
-              <article class="case" data-reveal>
+              <article class="case" id="woov" data-reveal>
                 <span class="num" aria-hidden="true">02</span>
                 <div class="head">
                   <h3>Woov</h3>
@@ -95,23 +113,17 @@
                   </div>
                 </div>
                 <div class="copy">
-                  <p>
-                    De opdracht was één zin: vind je vrienden op een festival. Ik maakte
-                    festivalkaarten in de stijl van het festival, waarop je je vrienden live over
-                    het terrein ziet bewegen. Het moeilijke was die live locaties stabiel houden.
-                    In de test werkte het, op een vol festivalterrein niet meer. Veel late avonden
-                    later werkte het heel goed.
-                  </p>
+                  <p>De opdracht was één zin: vind je vrienden op een festival. Met de oprichter bouwde ik de eerste versie voor iOS en Android. Op een kaart van het festival zie je je vrienden live over het terrein lopen. In de test werkte het. Op een vol terrein niet meer. Na het festival paste ik de server aan, en daarna hield hij het.</p>
                 </div>
               </article>
             </li>
 
             <li>
-              <article class="case" data-reveal>
+              <article class="case" id="rit" data-reveal>
                 <span class="num" aria-hidden="true">03</span>
                 <div class="head">
                   <h3>Een proefrit die de auto uitlegt</h3>
-                  <p class="meta">Voice agent voor een automerk, met Robot Kittens</p>
+                  <p class="meta">Voice agent voor een automerk, met Robot Kittens · 2026</p>
                   <div class="demo" data-demo="rit" hidden>
                     <div class="stage road" aria-hidden="true">
                       <span class="spot" style="left: 22%">Supermarkt</span>
@@ -126,21 +138,17 @@
                   </div>
                 </div>
                 <div class="copy">
-                  <p>
-                    Een automerk wilde meer maken van de proefrit. Mijn deel: de omgeving van de
-                    auto gebruiken, zodat een voice agent op precies het juiste moment over de auto
-                    vertelt. Rijd je langs een supermarkt, dan hoor je hoe groot de kofferbak is.
-                  </p>
+                  <p>Een automerk wilde meer halen uit de proefrit. Ik bouwde het deel dat weet waar de auto rijdt. Daardoor vertelt een voice agent op het juiste moment wat de auto kan. Rijd je langs een supermarkt, dan hoor je hoe groot de kofferbak is. Getest in een echte auto, op de weg.</p>
                 </div>
               </article>
             </li>
 
             <li>
-              <article class="case" data-reveal>
+              <article class="case" id="fonds" data-reveal>
                 <span class="num" aria-hidden="true">04</span>
                 <div class="head">
-                  <h3>Legacy opnieuw gebouwd</h3>
-                  <p class="meta">Website en portaal van een Nederlands ontwikkelingsfonds</p>
+                  <h3>Een oud systeem herbouwd, zonder team</h3>
+                  <p class="meta">Website en portaal van een Nederlands ontwikkelingsfonds · 2026</p>
                   <div class="demo" data-demo="legacy" hidden>
                     <div class="stage cells" data-cells aria-hidden="true"></div>
                     <p class="cap">
@@ -150,20 +158,16 @@
                   </div>
                 </div>
                 <div class="copy">
-                  <p>
-                    Ik bouwde de website en het portaal opnieuw op een moderne stack, met AI-agents
-                    voor werk waar vroeger een team voor nodig was. Het moeilijke was niet de
-                    techniek, maar het terugvinden van jaren aan beslissingen die in het oude
-                    systeem verstopt zaten. Nu is het een basis waar het fonds op verder kan bouwen.
-                  </p>
+                  <p>Ik herbouwde de website en het portaal van een Nederlands ontwikkelingsfonds. Alleen, met AI-agents voor het werk waar vroeger een team voor nodig was. De techniek was niet het moeilijke. Dat waren de beslissingen van jaren die in het oude systeem verstopt zaten. Het fonds kan nu verder bouwen op de nieuwe versie.</p>
                 </div>
               </article>
             </li>
           </ol>
         </section>
 
+        <p class="brands-lead">Eerder bouwde ik mee aan werk voor</p>
         <div class="marquee" data-marquee>
-          <ul class="brands" aria-label="Merken waarvoor ik werkte">
+          <ul class="brands">
             <li>Nike</li>
             <li>Adidas</li>
             <li>Patta</li>
@@ -176,61 +180,125 @@
           </ul>
         </div>
 
+        <section class="way" aria-labelledby="sprint">
+          <h2 class="title" id="sprint" data-reveal>Van idee tot live</h2>
+          <p class="intro">
+            Drie stappen. Je kent de prijs voordat een stap begint. Na elke stap beslis jij of ik
+            doorbouw.
+          </p>
+          <ol class="steps">
+            <li data-reveal>
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Verkennen</h3>
+              <p class="meta">1 dag</p>
+              <p class="price">€1.000</p>
+              <p>
+                Jij vertelt wat je wilt maken en voor wie. Aan het eind van de dag weet je wat ik
+                eerst zou bouwen en wat de live versie kost.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Werkend prototype</h3>
+              <p class="meta">3 dagen</p>
+              <p class="price">€3.000</p>
+              <p>Iets wat echt werkt en wat je aan je klant of je team kunt laten zien.</p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">3</span>
+              <h3>Live</h3>
+              <p class="meta">Prijs staat vast na het verkennen</p>
+              <p class="price">€5.000 tot €10.000</p>
+              <p>
+                Een versie die bij echte gebruikers staat. De prijs staat vast na het verkennen.
+                Vanaf daar zien we samen wat er nog nodig is.
+              </p>
+            </li>
+          </ol>
+          <div class="copy after">
+            <p>Samen kost dat meestal €9.000 tot €14.000. Alle prijzen zijn excl. btw.</p>
+            <p>
+              Dit zijn de stappen en prijzen van AI AI Captain, een collectief van zelfstandige
+              bouwers. Je werkt met mij.
+              <a href="https://aiaicaptain.nl/en/pricing">Bekijk alle stappen bij AI AI Captain (Engelstalig)</a>
+            </p>
+          </div>
+        </section>
+
         <div class="offers">
-          <section class="offer" aria-labelledby="sprint" data-reveal>
-            <h2 id="sprint">Van idee tot live</h2>
-            <p class="price">Meestal €9.000 tot €14.000.</p>
+          <section class="offer" aria-labelledby="care" data-reveal>
+            <h2 id="care">Elke maand beter</h2>
+            <p class="price">Vanaf €2.100 per maand, voor drie dagen werk.</p>
             <div class="copy">
               <p>
-                Ik werk met de stappen en prijzen van AI AI Captain, waar ik bij aangesloten ben.
-                Een dag verkennen kost €1.000, een werkend prototype in drie dagen €3.000 en een
-                versie die live staat €5.000 tot €10.000. Na elke stap beslis je of je doorgaat.
-              </p>
-              <p>
-                <a href="https://aiaicaptain.nl/en/pricing">Bekijk de stappen en prijzen bij AI AI Captain.</a>
+                Je website of app staat live, en daar begint het pas. Ik duik in de code en de
+                monitoring en zie wat er echt gebeurt. Elke maand kies ik samen met jou wat we
+                verbeteren. Dat kan ook als iemand anders hem bouwde. Minimaal drie maanden,
+                daarna per maand opzegbaar.
               </p>
             </div>
           </section>
 
-          <section class="offer" aria-labelledby="care" data-reveal>
-            <h2 id="care">Elke maand beter</h2>
-            <p class="price">Vanaf €2.100 per maand.</p>
+          <section class="offer" aria-labelledby="equity" data-reveal>
+            <h2 id="equity">Meebouwen voor aandelen</h2>
+            <p class="price">Vet idee, geen geld</p>
             <div class="copy">
               <p>
-                Je website of app staat live, en daar begint het pas. Ik duik in de code en de
-                monitoring, zie wat er echt gebeurt en bouw samen met jou elke maand aan wat het
-                meeste oplevert.
+                Heb je een idee waar je in gelooft, maar geen budget? Dan kan ik meebouwen voor
+                aandelen in plaats van een factuur. Ik stap in als betrokken bouwer, niet als
+                leverancier. Dat doe ik alleen als ik erin geloof en jij er vol voor gaat.
               </p>
+              <p><a class="btn" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee%20in%20drie%20zinnen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Leg je idee voor in drie zinnen</a></p>
             </div>
           </section>
         </div>
 
-        <section class="say" aria-labelledby="ai">
-          <h2 id="ai" data-reveal>Hoe ik AI gebruik</h2>
-          <p class="big" data-fill>
-            Met AI maak ik ervaringen die eerder niet mogelijk waren. Het is gereedschap waarmee ik
-            de kwaliteit lever die ik altijd voor ogen had, binnen het budget dat er is.
-          </p>
+        <section class="faq" aria-labelledby="faq">
+          <h2 class="title" id="faq" data-reveal>Voordat je mailt</h2>
+          <div class="qa">
+            <details>
+              <summary>Waar zit ik aan vast?</summary>
+              <p>Aan één stap tegelijk. Verkennen kost €1.000, het prototype €3.000 en de live versie €5.000 tot €10.000. Die laatste prijs leg ik vast na het verkennen. Na elke stap kun je stoppen.</p>
+            </details>
+            <details>
+              <summary>Hoe snel staat er iets?</summary>
+              <p>Ik kan per direct beginnen. Na één dag weet je wat ik zou bouwen. Drie werkdagen later heb je een werkend prototype.</p>
+            </details>
+            <details>
+              <summary>Je werkt alleen. Is dat genoeg?</summary>
+              <p>Voor dit soort werk wel. De website en het portaal van het ontwikkelingsfonds bouwde ik alleen. AI-agents doen het werk waar vroeger een team voor nodig was. Ik stuur ze aan en controleer wat ze maken. Dat doe ik met vijftien jaar ervaring bij start-ups, scale-ups, corporates en bureaus.</p>
+            </details>
+            <details>
+              <summary>Pas je in ons team?</summary>
+              <p>Ja. Rave to Save en de proefrit bouwde ik samen met studio Robot Kittens, voor hun klanten. Ik werk onder jullie naam en teken een geheimhoudingsverklaring.</p>
+            </details>
+            <details>
+              <summary>Wat als het bij echte gebruikers niet werkt?</summary>
+              <p>Dan bouw ik door. Bij Woov werkte de kaart in de test en brak hij op een vol festivalterrein. Na het festival paste ik de server aan, en daarna hield hij het. Fouten in wat ik bouwde herstel ik de eerste maand zonder kosten.</p>
+            </details>
+          </div>
         </section>
 
         <section class="say" aria-labelledby="who">
           <h2 id="who" data-reveal>Wie ik ben</h2>
           <p class="big" data-fill>
             Ik ben Jonas. Sinds de jaren 90 zit ik overal waar een computer staat of knoppen zijn
-            om aan te draaien, en ik raak nog steeds geobsedeerd zodra digitaal de echte wereld
-            raakt.
+            om aan te draaien. Ik bouw nu vijftien jaar, en raak nog steeds geobsedeerd zodra
+            digitaal de echte wereld raakt.
           </p>
         </section>
       </div>
 
-      <section class="contact" aria-labelledby="contact">
-        <h2 id="contact">Contact</h2>
-        <p class="avail">Ik ben per direct beschikbaar.</p>
-        <p class="mail">Wat wil je maken?</p>
-        <p class="mail-to">
-          <a href="mailto:mail@jonaskuiler.com">mail@jonaskuiler.com</a>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="mail" id="contact-title">Wat wil je maken?</h2>
+        <p class="next">
+          Ik ben per direct beschikbaar. Drie zinnen zijn genoeg: wat je wilt maken, voor wie en
+          wanneer het af moet. Ik reageer binnen één werkdag. Daarna gaan we ontzettend bellen.
         </p>
-        <p class="next">Een paar zinnen is genoeg. Daarna gaan we ontzettend bellen.</p>
+        <p class="cta">
+          <a class="btn" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee%20in%20drie%20zinnen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Beschrijf je idee in drie zinnen</a>
+          <a class="alt" href="mailto:mail@jonaskuiler.com?subject=E%C3%A9n%20dag%20verkennen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Of begin meteen met één dag verkennen voor €1.000</a>
+        </p>
       </section>
     </main>
 
@@ -245,7 +313,7 @@
       // Company details are added in the browser, as on the previous site,
       // so they stay out of the page source.
       document.getElementById("legal").textContent =
-        "JONAS KUILER SOFTWARE DEVELOPMENT - MINCKELERSSTRAAT 275, 1223 LE HILVERSUM - " +
+        "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
         "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
     </script>
     <script src="main.js" defer></script>
