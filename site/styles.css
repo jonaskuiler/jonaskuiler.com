@@ -13,9 +13,11 @@
   --dim: #b4bce0;
   --rule: rgba(180, 188, 224, 0.28);
   --pink: #ff2e9a;
-  --gutter: clamp(20px, 5vw, 64px);
-  --measure: 38rem;
-  --label: 15rem;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --measure: 36rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Set from main.js: how hard the visitor is moving, 0 to 1. */
+  --energy: 0;
 }
 
 *,
@@ -28,6 +30,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scrollbar-color: var(--pink) var(--ground);
+  scroll-padding-top: 2rem;
 }
 
 body {
@@ -39,6 +42,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -64,32 +68,82 @@ a:hover {
 h1,
 h2,
 h3,
-p {
+p,
+ol,
+ul {
   margin: 0;
 }
 
-.page {
-  max-width: calc(var(--label) + var(--measure) + var(--gutter) * 2);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 5;
+  padding: 0.5rem 0.9rem;
+  background: var(--pink);
+  color: var(--ground);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* The moving bands. One canvas behind the page; the hero and the contact
+   section are windows onto it, everything in between sits on solid ground. */
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Shown as it is when WebGL is missing or motion is switched off. */
+  background:
+    linear-gradient(
+      176deg,
+      transparent 30%,
+      rgba(110, 16, 140, 0.5) 44%,
+      var(--pink) 53%,
+      rgba(110, 16, 140, 0.5) 61%,
+      transparent 76%
+    ),
+    var(--ground);
 }
 
 /* Top line: name on the left, one way to reach me on the right. */
 .top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.75rem 0;
+  padding: 1.75rem var(--gutter);
   font-size: 1rem;
+}
+
+.top a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.top a:hover {
+  color: var(--pink);
 }
 
 .name {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--ink);
-  font-weight: 700;
   text-decoration: none;
 }
 
@@ -100,119 +154,348 @@ p {
   background: var(--pink);
 }
 
-/* Hook */
-.hook {
-  padding: clamp(3.5rem, 13vh, 9rem) 0 clamp(4rem, 14vh, 9rem);
-  font-size: clamp(2.125rem, 6.2vw, 4.25rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(6rem, 16vh, 9rem) var(--gutter) clamp(1.5rem, 4vh, 3rem);
 }
 
-.hook span {
-  display: block;
-  max-width: 22ch;
+/* A dark fade under the type so it stays readable over the bands. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(7, 9, 28, 0.82), rgba(7, 9, 28, 0) 34%),
+    linear-gradient(to top, var(--ground), rgba(7, 9, 28, 0.45) 30%, rgba(7, 9, 28, 0) 62%);
+}
+
+.hook {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  font-weight: 800;
 }
 
 .hook .then {
-  color: var(--dim);
+  display: block;
+  max-width: 24ch;
+  font-size: clamp(1.375rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .hook .now {
-  margin-top: 0.35em;
+  display: block;
+  font-size: clamp(4.25rem, 21vw, 9rem);
+  /* The headline gets heavier the harder you move. */
+  font-weight: calc(640 + var(--energy) * 260);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 
-/* Sections: heading in the left column, copy in the right. */
-.section {
-  display: grid;
-  grid-template-columns: var(--label) minmax(0, var(--measure));
-  padding: 3.5rem 0 4.5rem;
+.hook .line {
+  display: block;
+  overflow: hidden;
+  /* Room for the descender-free caps without clipping accents. */
+  padding: 0.04em 0 0.02em;
+  white-space: nowrap;
+}
+
+.hook .line > span {
+  display: inline-block;
+}
+
+.hint {
+  margin-top: 1.5rem;
+  color: var(--dim);
+  font-size: 1rem;
+}
+
+/* Everything between hero and contact */
+.ground {
+  position: relative;
+  background: var(--ground);
   border-top: 1px solid var(--rule);
 }
 
-.section h2 {
-  padding-right: 2rem;
+.title,
+.say h2,
+.offer h2,
+.contact h2 {
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.35;
+}
+
+/* Work */
+.work {
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter) 0;
+}
+
+.work .title {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(3.5rem, 13vw, 12rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.case {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 2.25rem 0 2.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* The rule turns pink from the left when a case is pointed at. */
+.case::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+
+.case:hover::before,
+.case:focus-within::before {
+  transform: scaleX(1);
+}
+
+.num {
+  color: var(--pink);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.case h3 {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
+  transition: transform 0.7s var(--ease);
+}
+
+.case .meta {
+  margin-top: 0.75rem;
+  color: var(--dim);
+  font-size: 1rem;
+}
+
+.copy p {
+  max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 .copy p + p {
   margin-top: 1.15em;
 }
 
-.copy p {
-  text-wrap: pretty;
+.live strong {
+  color: var(--pink);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Featured work */
-.work {
-  display: grid;
-  gap: 3rem;
+/* Brand names: one line that keeps moving, faster when you do. */
+.marquee {
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
-.work h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.625rem;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-
-.work .meta {
-  margin-bottom: 0.75rem;
-  color: var(--dim);
-  font-size: 1rem;
-}
-
-/* Brand names under the cases */
 .brands {
-  grid-column: -2 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.5rem;
-  margin-top: 3rem;
-  padding: 1.5rem 0 0;
-  border-top: 1px solid var(--rule);
-  list-style: none;
+  padding: 0 var(--gutter);
   color: var(--dim);
   font-size: 1.125rem;
   font-weight: 700;
 }
 
-/* Prototype sprint */
-.price {
-  margin-bottom: 1.25rem;
-  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+.marquee.run {
+  display: flex;
 }
 
-/* Contact */
-.contact p {
-  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+.marquee.run .brands {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  font-size: clamp(2rem, 5.5vw, 4.5rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: slide 46s linear infinite;
 }
 
-.contact .next {
-  margin-top: 1.25rem;
+.marquee.run .brands li {
+  display: flex;
+  align-items: center;
+}
+
+.marquee.run .brands li::after {
+  content: "";
+  width: 0.22em;
+  height: 0.22em;
+  margin: 0 0.55em;
+  background: var(--pink);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* The two offers, side by side */
+.offers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.offer {
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+}
+
+.offer + .offer {
+  border-top: 1px solid var(--rule);
+}
+
+.offer h2 {
   color: var(--dim);
-  font-size: 1.125rem;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0;
+}
+
+.price {
+  margin: 1rem 0 1.75rem;
+  max-width: 11ch;
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* AI and bio: one big statement each, which fills in as you read down. */
+.say {
+  padding: clamp(3rem, 8vw, 7rem) var(--gutter);
+  border-top: 1px solid var(--rule);
+}
+
+.say h2 {
+  margin-bottom: 1.5rem;
+  color: var(--dim);
+}
+
+.big {
+  max-width: 26ch;
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.big .w {
+  opacity: 0.22;
+  transition: opacity 0.35s linear;
+}
+
+.big .w.on {
+  opacity: 1;
+}
+
+/* Contact: a second window onto the bands. */
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 92vh;
+  min-height: 92svh;
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--ground), rgba(7, 9, 28, 0) 30%),
+    linear-gradient(to top, var(--ground), rgba(7, 9, 28, 0.5) 34%, rgba(7, 9, 28, 0) 66%);
+}
+
+.contact h2 {
+  position: absolute;
+  top: clamp(2rem, 5vw, 4rem);
+  color: var(--dim);
+}
+
+.avail {
+  font-size: clamp(1.375rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.mail {
+  margin: 0.15em 0 0.2em;
+  font-size: clamp(3.25rem, 12.6vw, 13rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.mail a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--pink), var(--pink)) left bottom / 0 0.06em no-repeat;
+  transition:
+    background-size 0.7s var(--ease),
+    color 0.3s;
+}
+
+.mail a:hover,
+.mail a:focus-visible {
+  background-size: 100% 0.06em;
+}
+
+.next {
+  max-width: var(--measure);
+  margin-top: 1.5rem;
+  color: var(--dim);
 }
 
 .legal {
-  padding: 2rem 0 2.5rem;
+  position: relative;
+  padding: 2rem var(--gutter) 2.5rem;
   border-top: 1px solid var(--rule);
+  background: var(--ground);
   color: var(--dim);
   font-size: 0.75rem;
   line-height: 1.6;
@@ -220,7 +503,168 @@ p {
   min-height: 5.5rem;
 }
 
+/* Your own count, bottom left. A plate: navy face, 1px edge, square corners. */
+.meter {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ink);
+  background: rgba(7, 9, 28, 0.94);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    opacity 0.4s,
+    transform 0.6s var(--ease);
+}
+
+.meter[hidden] {
+  display: none;
+}
+
+.meter.away {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+}
+
+.meter:hover {
+  color: var(--ink);
+  border-color: var(--pink);
+}
+
+.meter .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--pink);
+  transform: scale(calc(0.7 + var(--energy) * 0.9));
+}
+
+/* Entrances. Only when scripts run and motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hook .line > span {
+    transform: translateY(105%);
+    animation: rise 1.1s var(--ease) forwards;
+  }
+
+  .js .hook .line:nth-child(2) > span {
+    animation-delay: 0.08s;
+  }
+
+  .js .hook .line:nth-child(3) > span {
+    animation-delay: 0.16s;
+  }
+
+  .js .hook .then,
+  .js .hint {
+    opacity: 0;
+    animation: fade 1.2s 0.5s ease forwards;
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    transition:
+      opacity 0.9s ease,
+      transform 1.1s var(--ease);
+  }
+
+  .js [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .case:hover h3 {
+    transform: translateX(0.18em);
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big .w {
+    opacity: 1;
+  }
+
+  .case::before,
+  .mail a {
+    transition: none;
+  }
+}
+
+@media (min-width: 40em) {
+  .hook .now {
+    font-size: clamp(5rem, 10.4vw, 14rem);
+  }
+
+  /* "tot het werkt." on one line. */
+  .hook .line:nth-child(2),
+  .hook .line:nth-child(3) {
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .hook .line:nth-child(2) {
+    margin-right: 0.1em;
+  }
+}
+
+@media (min-width: 60em) {
+  .case {
+    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, var(--measure));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    padding: 3rem 0 4rem;
+  }
+
+  .num {
+    padding-top: 0.6rem;
+  }
+
+  .copy {
+    padding-top: 0.5rem;
+  }
+
+  .offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offer + .offer {
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+}
+
 /* 404 */
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 var(--gutter);
+  background: var(--ground);
+}
+
+.page .top {
+  position: static;
+  padding-inline: 0;
+}
+
 .lost {
   padding: clamp(3.5rem, 13vh, 9rem) 0;
 }
@@ -233,36 +677,27 @@ p {
   letter-spacing: -0.025em;
 }
 
-@media (max-width: 52em) {
-  body {
-    font-size: 1.0625rem;
-  }
-
-  .section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 2.5rem 0 3.25rem;
-  }
-
-  .section h2 {
-    padding-right: 0;
-    color: var(--dim);
-  }
-
-  .work {
-    gap: 2.5rem;
-  }
-
-  .work h3 {
-    font-size: 1.4375rem;
-  }
-}
-
 @media print {
   :root {
     --ground: #fff;
     --ink: #000;
     --dim: #333;
     --pink: #000;
+  }
+
+  .fx,
+  .meter,
+  .hint {
+    display: none;
+  }
+
+  .hero,
+  .contact {
+    min-height: 0;
+  }
+
+  .hero::before,
+  .contact::before {
+    content: none;
   }
 }

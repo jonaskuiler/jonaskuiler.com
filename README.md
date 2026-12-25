@@ -4,6 +4,7 @@ My personal site. One static page, no framework and no dependencies.
 
 - `site/index.html` holds the story.
 - `site/styles.css` holds the design.
+- `site/main.js` holds the motion: the pink bands, the step counter and the entrances. The page is complete without it.
 - `site/fonts/` holds Archivo (SIL Open Font License), served from the site itself.
 
 ## Working on it
