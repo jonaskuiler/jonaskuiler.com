@@ -378,9 +378,14 @@ ul {
 
 /* Each case has one small thing to do. A plate: 1px edge, square corners. */
 .demo {
-  max-width: 30rem;
-  margin-top: 1.5rem;
+  align-self: start;
   border: 1px solid var(--ink);
+}
+
+.what {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  text-wrap: pretty;
 }
 
 .demo[hidden] {
@@ -389,7 +394,7 @@ ul {
 
 .stage {
   position: relative;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
@@ -425,7 +430,7 @@ ul {
 }
 
 .count .n {
-  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-size: clamp(4rem, 12vw, 10rem);
   font-weight: calc(640 + var(--energy) * 260);
   font-variant-numeric: tabular-nums;
   line-height: 0.9;
@@ -626,7 +631,9 @@ ul {
 }
 
 .after {
+  max-width: var(--measure);
   margin-top: 1.5rem;
+  color: var(--dim);
 }
 
 /* Questions before you mail */
@@ -711,8 +718,14 @@ ul {
   color: var(--dim);
 }
 
+.why .lead {
+  max-width: 30rem;
+  margin-top: 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+}
+
 .say h2.big {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   color: var(--ink);
   font-size: clamp(2.25rem, 6.4vw, 6rem);
   line-height: 0.98;
@@ -944,7 +957,7 @@ ul {
 
 @media (min-width: 60em) {
   .case {
-    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, var(--measure));
+    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.15fr);
     column-gap: clamp(1.5rem, 3vw, 3rem);
     padding: 3rem 0 4rem;
   }
