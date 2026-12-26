@@ -1155,3 +1155,154 @@ ul {
     content: none;
   }
 }
+
+/* Chat: a window on top of the page, straight to Jonas's phone. */
+.chat {
+  width: min(26rem, calc(100vw - 1.5rem));
+  height: min(38rem, calc(100dvh - 1.5rem));
+  max-width: none;
+  max-height: none;
+  margin: auto 0.75rem 0.75rem auto;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--amber);
+  background: #0d0d15;
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.7);
+}
+
+.chat[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat::backdrop {
+  background: rgba(7, 7, 12, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.chat header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chat header img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.chat header div {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.chat header p {
+  color: var(--dim);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.chat [data-chat-close] {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat .log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.chat .log li {
+  max-width: 85%;
+  padding: 0.6rem 0.8rem;
+  background: #1a1a26;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat .log li.me {
+  align-self: flex-end;
+  background: var(--amber);
+  color: #07070c;
+}
+
+.chat .log li.wait {
+  opacity: 0.6;
+}
+
+.chat .log li.fail {
+  background: none;
+  outline: 1px solid var(--red);
+  color: var(--ink);
+}
+
+.chat footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.chat textarea {
+  flex: 1;
+  min-height: 2.75rem;
+  max-height: 8rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: #07070c;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.35;
+  resize: none;
+}
+
+.chat textarea:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 0;
+}
+
+.chat footer .btn {
+  box-shadow: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 30em) {
+  .chat {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border-width: 3px 0 0;
+  }
+}
