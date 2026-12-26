@@ -1254,6 +1254,23 @@ ul {
   color: #07070c;
 }
 
+/* An answer from the assistant, never to be mistaken for Jonas. */
+.chat .log li.bot {
+  background: none;
+  outline: 1px solid var(--rule);
+}
+
+.chat .log li.bot::before {
+  content: "AI-assistent";
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--cyan);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .chat .log li.wait {
   opacity: 0.6;
 }

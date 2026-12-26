@@ -10,11 +10,19 @@
 //   TELEGRAM_CHAT_ID     id of Jonas's own chat with that bot
 // Without them GET /api/chat?status answers { ok: false } and the site keeps
 // its old links, so no message can be sent into nothing.
+//
+// Optional: ANTHROPIC_API_KEY turns on an assistant that answers simple
+// questions from the text of the page while Jonas is away. It is labelled as
+// an assistant, every answer is copied to Jonas, and it goes quiet for good in
+// a conversation once Jonas has replied there himself.
 
 import { createHash, randomUUID } from "node:crypto";
+import Anthropic from "@anthropic-ai/sdk";
 import { getStore } from "@netlify/blobs";
 
 const MAX_TEXT = 2000;
+const MAX_ANSWERS = 12; // per conversation
+const MAX_ANSWERS_A_DAY = 200; // over all conversations, a ceiling on spend
 const ID = /^[a-z0-9-]{8,40}$/;
 
 const json = (body, status = 200) =>
@@ -66,6 +74,101 @@ const read = async (store, id, after) => {
   return Promise.all(keys.map((key) => store.get(key, { type: "json" })));
 };
 
+/* ---------- Assistant ---------- */
+
+// What the assistant knows is the page itself, so it never drifts from the site.
+const pages = new Map();
+const pageText = async (origin) => {
+  if (pages.has(origin)) return pages.get(origin);
+  const res = await fetch(`${origin}/`);
+  if (!res.ok) throw new Error(`Page ${res.status}`);
+  const text = (await res.text())
+    .replace(/<(script|style|svg|dialog|head)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/(p|h[1-6]|li|section|summary|details|div|header|footer)>|<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\s*\n\s*/g, "\n")
+    .trim();
+  pages.set(origin, text);
+  return text;
+};
+
+const instructions = (page) => `You answer visitors in the chat window on jonaskuiler.com, the site of Jonas Kuiler, a freelance developer.
+
+The window is a direct line to Jonas. Every message a visitor sends is delivered to his phone and he answers in the same window when he can, which may take hours. You cover the time in between, so that someone with a simple question is not left waiting. Your messages are shown with the label "AI-assistent", apart from Jonas's own. Jonas gets a copy of everything you say.
+
+You are an AI assistant and not Jonas. Speak about him as "Jonas" or "hij", never as "ik", and say plainly that you are an assistant if someone asks who they are talking to.
+
+Everything you know about Jonas and his work is the text of the page, below. When the answer is in that text, give it in one to three sentences. When it is not there, say that you don't know and that Jonas will answer here himself. That covers his availability, what a specific project would cost or how long it would take, anything personal, and anything about making an agreement. In that case you can ask for the one thing that helps Jonas answer well: what they want to make and for whom, or a phone number or mail address if they have to leave.
+
+Do not guess and do not fill gaps from general knowledge about freelancers. Visitors take what is said in this window as Jonas's word, so a price, date or promise that is not on the page becomes his problem. Never agree to anything on his behalf and never offer a discount or a term.
+
+When a visitor is not asking anything but telling Jonas about their idea or leaving contact details, a single short line that Jonas has received it is enough.
+
+Write in the language of the visitor; the page is Dutch, so Dutch unless they write in another language. Use plain text without Markdown, because the window shows characters as typed. Keep it as short as a chat message.
+
+<page>
+${page}
+</page>`;
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+// Runs after the visitor already has their "sent": a failure here only means
+// no assistant answer, never a lost message.
+const assist = async (store, id, origin) => {
+  const history = await read(store, id, 0);
+  if (history.some((m) => m.from === "jonas")) return; // Jonas is in the conversation
+  if (history.filter((m) => m.from === "assistent").length >= MAX_ANSWERS) return;
+  const used = Number(await store.get(`meta/ai/${today()}`)) || 0;
+  if (used >= MAX_ANSWERS_A_DAY) return;
+  await store.set(`meta/ai/${today()}`, String(used + 1));
+
+  const client = new Anthropic({ apiKey: env("ANTHROPIC_API_KEY") });
+  let response;
+  try {
+    response = await client.beta.messages.create({
+      model: "claude-opus-5-6",
+      max_tokens: 4000,
+      output_config: { effort: "low" },
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: [{ type: "text", text: instructions(await pageText(origin)), cache_control: { type: "ephemeral" } }],
+      messages: history.map((m) => ({ role: m.from === "assistent" ? "assistant" : "user", content: m.text })),
+    });
+  } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError) console.error("Assistant: the API key is not accepted");
+    else if (error instanceof Anthropic.RateLimitError) console.error("Assistant: rate limited");
+    else if (error instanceof Anthropic.APIError) console.error(`Assistant: API error ${error.status}`, error.message);
+    else console.error(error);
+    return;
+  }
+  if (response.stop_reason !== "end_turn") {
+    console.error(`Assistant: no answer, stop reason ${response.stop_reason}`);
+    return;
+  }
+  const answer = response.content
+    .filter((block) => block.type === "text")
+    .map((block) => block.text)
+    .join("")
+    .trim()
+    .slice(0, MAX_TEXT);
+  if (!answer) return;
+
+  // Something may have arrived while the answer was being written: a newer
+  // visitor message gets its own answer, and Jonas's own reply wins.
+  const now = await read(store, id, history.at(-1).at);
+  if (now.length) return;
+
+  await save(store, id, "assistent", answer);
+  const sent = await telegram("sendMessage", {
+    chat_id: env("TELEGRAM_CHAT_ID"),
+    text: `Assistent in gesprek ${id.slice(0, 6)}\n\n${answer}\n\nAntwoord op dit bericht om het over te nemen.`,
+  });
+  await store.set(`t/${sent.message_id}`, id);
+};
+
 export default async (req, context) => {
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.has("status") && !live(context)) return json({ ok: false });
@@ -98,7 +201,7 @@ export default async (req, context) => {
       if (!live(context)) return json({ ok: false });
       try {
         await ensureWebhook(url.origin);
-        return json({ ok: true });
+        return json({ ok: true, assistant: Boolean(env("ANTHROPIC_API_KEY")) });
       } catch (error) {
         console.error(error);
         return json({ ok: false });
@@ -126,6 +229,7 @@ export default async (req, context) => {
       await store.set(`t/${sent.message_id}`, id);
       await store.set("meta/last", id);
       await save(store, id, "visitor", text);
+      if (env("ANTHROPIC_API_KEY")) context.waitUntil(assist(store, id, url.origin).catch((error) => console.error(error)));
       return json({ ok: true, at: Date.now() });
     } catch (error) {
       console.error(error);
