@@ -39,7 +39,11 @@ const telegram = async (method, payload) => {
 // The webhook secret follows from the token, so there is no third variable.
 const secret = () => createHash("sha256").update(`hook:${env("TELEGRAM_BOT_TOKEN")}`).digest("hex");
 
-const live = () => Boolean(env("TELEGRAM_BOT_TOKEN") && env("TELEGRAM_CHAT_ID")) && env("CONTEXT") === "production";
+// The deploy context comes from the function's own context: the CONTEXT
+// variable only exists while Netlify builds, not when a function runs.
+const live = (context) =>
+  Boolean(env("TELEGRAM_BOT_TOKEN") && env("TELEGRAM_CHAT_ID")) &&
+  (context?.deploy?.context ?? globalThis.Netlify?.context?.deploy?.context) === "production";
 
 // Points the bot at this site once. Only the live site does this, so a
 // preview build never takes the replies away from it.
@@ -62,9 +66,9 @@ const read = async (store, id, after) => {
   return Promise.all(keys.map((key) => store.get(key, { type: "json" })));
 };
 
-export default async (req) => {
+export default async (req, context) => {
   const url = new URL(req.url);
-  if (req.method === "GET" && url.searchParams.has("status") && !live()) return json({ ok: false });
+  if (req.method === "GET" && url.searchParams.has("status") && !live(context)) return json({ ok: false });
   const store = getStore("chat");
 
   // Jonas's replies, pushed by Telegram.
@@ -91,7 +95,7 @@ export default async (req) => {
 
   if (req.method === "GET") {
     if (url.searchParams.has("status")) {
-      if (!live()) return json({ ok: false });
+      if (!live(context)) return json({ ok: false });
       try {
         await ensureWebhook(url.origin);
         return json({ ok: true });
@@ -106,7 +110,7 @@ export default async (req) => {
   }
 
   if (req.method === "POST") {
-    if (!live()) return json({ ok: false, reason: "offline" }, 503);
+    if (!live(context)) return json({ ok: false, reason: "offline" }, 503);
     const body = await req.json().catch(() => ({}));
     const id = String(body.id || "");
     const text = String(body.text || "").trim().slice(0, MAX_TEXT);
