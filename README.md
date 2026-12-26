@@ -1,6 +1,6 @@
 # jonaskuiler.com
 
-My personal site. One static page, no framework and no dependencies.
+My personal site. One static page, no framework. The only dependencies are for the chat.
 
 - `site/index.html` holds the story.
 - `site/styles.css` holds the design.
@@ -13,20 +13,24 @@ Open `site/index.html` in a browser, or run `npm start` for a local server.
 
 ## Deploying
 
-Publish the `site/` folder as it is. Hosts that expect a build step can run
-`npm run build`, which copies `site/` to `public/`.
+The site runs on Vercel, project `jonaskuiler-com`. A push to `main` deploys
+it: `npm run build` copies `site/` to `public/` (see `vercel.json`), and the
+files in `api/` become Vercel Functions.
 
 ## Chat
 
-Every contact button opens a chat window. `netlify/functions/chat.mjs` passes a
-visitor's message to a Telegram bot and brings the reply back. It needs two
-environment variables in Netlify, and only runs on the live site:
+Every contact button opens a chat window. `lib/chat.mjs` passes a visitor's
+message to a Telegram bot and brings the reply back. It runs as two Vercel
+Functions (`api/chat.mjs` and `api/chat/telegram.mjs`) and keeps messages in a
+private Vercel Blob store connected to the project. It needs two environment
+variables in Vercel, and only runs on the production deployment:
 
 - `TELEGRAM_BOT_TOKEN`: the bot's token from @BotFather.
 - `TELEGRAM_CHAT_ID`: the id of your own chat with that bot.
 
-Without them the buttons keep their own links. Reply to a visitor by replying
-to their message in Telegram.
+Without them the buttons keep their own links, and `/api/chat?status` names
+which one is missing. Reply to a visitor by replying to their message in
+Telegram.
 
 A third, optional variable turns on an assistant in the same window:
 
