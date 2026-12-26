@@ -194,7 +194,7 @@
           <p class="after">
             Samen meestal €9.000 tot €14.000, excl. btw. Dit zijn de prijzen van AI AI Captain,
             een collectief van zelfstandige bouwers. Je werkt met mij.
-            <a href="https://aiaicaptain.nl/en/pricing">Bekijk alle stappen bij AI AI Captain (Engelstalig)</a>
+            <a href="https://aiaicaptain.nl/nl/pricing">Bekijk alle stappen bij AI AI Captain</a>
           </p>
         </section>
 
@@ -285,21 +285,11 @@
         "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
         "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
     </script>
-    <dialog class="chat" id="chat" aria-labelledby="chat-title">
-      <header>
-        <img src="jonas-480.jpg" alt="" width="40" height="40">
-        <div>
-          <h2 id="chat-title">Jonas</h2>
-          <p data-chat-state>Je bericht komt direct op mijn telefoon</p>
-        </div>
-        <button type="button" data-chat-close aria-label="Sluit de chat">×</button>
-      </header>
-      <ol class="log" data-chat-log aria-live="polite"></ol>
-      <footer>
-        <textarea data-chat-input rows="1" maxlength="2000" aria-label="Je bericht" placeholder="Schrijf een bericht"></textarea>
-        <button type="button" class="btn" data-chat-send>Stuur</button>
-      </footer>
-    </dialog>
+
+    <button type="button" class="chat-resume" data-chat-resume hidden>
+      <img src="jonas-480.jpg" alt="" width="32" height="32" />
+      <span><span data-chat-new aria-live="polite"></span>Je gesprek met Jonas</span>
+    </button>
 
     <script src="main.js" defer></script>
   </body>
