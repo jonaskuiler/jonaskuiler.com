@@ -32,146 +32,60 @@
   /* ---------- Chat: every contact button opens a window to Jonas ---------- */
   // The window only takes over when the relay answers that it is live.
   // Until then a button keeps its own link, so nothing is sent into nothing.
+  // The window itself is a separate file, fetched when someone first opens it.
 
-  const chat = document.getElementById("chat");
-  if (chat && typeof chat.showModal === "function") {
-    const API = "/api/chat";
-    const log = chat.querySelector("[data-chat-log]");
-    const input = chat.querySelector("[data-chat-input]");
-    const state = chat.querySelector("[data-chat-state]");
-    const openers = {
-      idee: "Hoi! Wat wil je maken, en voor wie?",
-      dag: "Hoi! Vertel in een paar zinnen wat je wilt verkennen, dan plannen we de dag.",
-      maand: "Hoi! Om welke website of app gaat het, en wat moet er beter?",
-    };
+  let live = false;
+  fetch("/api/chat?status")
+    .then((res) => res.json())
+    .then((data) => (live = Boolean(data.ok)))
+    .catch(() => {});
 
-    let id = "";
-    try {
-      id = localStorage.getItem("chat-id") || "";
-      if (!id) {
-        id = crypto.randomUUID();
-        localStorage.setItem("chat-id", id);
-      }
-    } catch (error) {
-      id = "";
-    }
+  const openChat = (kind, opener) => import("./chat.js").then((chat) => chat.open(kind, opener));
 
-    let live = null; // unknown until the relay has answered
-    let last = 0;
-    let topic = "";
-    let timer = 0;
-    let asked = false;
-    const seen = new Set();
-
-    const add = (text, who, extra) => {
-      const li = document.createElement("li");
-      li.className = [who === "visitor" ? "me" : who === "assistent" ? "bot" : "", extra || ""].join(" ").trim();
-      li.textContent = text;
-      log.append(li);
-      log.scrollTop = log.scrollHeight;
-      return li;
-    };
-
-    const poll = async () => {
-      try {
-        const res = await fetch(`${API}?id=${id}&after=${last}`);
-        const data = await res.json();
-        (data.messages || []).forEach((m) => {
-          last = Math.max(last, m.at);
-          const key = `${m.at}:${m.text}`;
-          if (seen.has(key)) return;
-          seen.add(key);
-          if (m.from !== "visitor" || !log.querySelector(`li.me[data-text="${CSS.escape(m.text)}"]`)) {
-            add(m.text, m.from).dataset.text = m.text;
-          }
-          if (m.from === "jonas") state.textContent = "Jonas heeft geantwoord";
-        });
-      } catch (error) {
-        /* try again on the next round */
-      }
-    };
-
-    const send = async (text, li) => {
-      li.className = "me wait";
-      try {
-        const res = await fetch(API, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ id, text, topic }),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error("not sent");
-        li.className = "me";
-        if (!asked) {
-          asked = true;
-          // Jonas may be away: ask, in the conversation, where he can reach you.
-          setTimeout(() => {
-            add("Bezorgd. Ik antwoord hier zodra ik kan. Moet je weg? Zet je nummer of mail erbij, dan kom ik bij je terug.", "jonas").dataset.local = "1";
-          }, 900);
-        }
-      } catch (error) {
-        li.className = "me fail";
-        li.textContent = `${text}\n\nNiet verzonden. Tik om het opnieuw te proberen.`;
-        li.onclick = () => {
-          li.onclick = null;
-          li.textContent = text;
-          send(text, li);
-        };
-      }
-    };
-
-    const submit = () => {
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-      input.style.height = "";
-      const li = add(text, "visitor");
-      li.dataset.text = text;
-      send(text, li);
-    };
-
-    const open = (kind) => {
-      topic = kind;
-      if (!log.children.length) add(openers[kind] || openers.idee, "jonas").dataset.local = "1";
-      chat.showModal();
-      input.focus();
-      poll();
-      clearInterval(timer);
-      timer = setInterval(poll, 4000);
-    };
-
-    chat.addEventListener("close", () => clearInterval(timer));
-    chat.addEventListener("click", (event) => {
-      if (event.target === chat) chat.close();
-    });
-    chat.querySelector("[data-chat-close]").addEventListener("click", () => chat.close());
-    chat.querySelector("[data-chat-send]").addEventListener("click", submit);
-    input.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        submit();
-      }
-    });
-    input.addEventListener("input", () => {
-      input.style.height = "";
-      input.style.height = `${input.scrollHeight}px`;
-    });
-
-    const check = id
-      ? fetch(`${API}?status`)
-          .then((res) => res.json())
-          .then((data) => (live = Boolean(data.ok)))
-          .catch(() => (live = false))
-      : Promise.resolve((live = false));
-
-    document.querySelectorAll("a[data-chat]").forEach((a) => {
-      a.addEventListener("click", (event) => {
-        if (live !== true) return; // the link's own target takes over
-        event.preventDefault();
-        open(a.dataset.chat);
+  document.querySelectorAll("a[data-chat]").forEach((a) => {
+    a.addEventListener("click", (event) => {
+      if (!live) return; // the link's own target takes over
+      event.preventDefault();
+      openChat(a.dataset.chat, a).catch(() => {
+        live = false;
+        window.location.href = a.href;
       });
     });
-    void check;
+  });
+
+  // A conversation that is already running stays in sight: a button in the
+  // corner that opens it again, with a mark when there is an answer the
+  // visitor has not read yet. It survives a reload, because the conversation
+  // is kept by its id.
+  const resume = document.querySelector("[data-chat-resume]");
+  if (resume) {
+    let chatOpen = false;
+    const started = () => localStorage.getItem("chat-started") === "1" && localStorage.getItem("chat-id");
+    const show = () => (resume.hidden = !started() || chatOpen);
+    const check = async () => {
+      if (!started() || chatOpen || document.hidden) return;
+      try {
+        const seen = Number(localStorage.getItem("chat-seen")) || 0;
+        const res = await fetch(`/api/chat?id=${localStorage.getItem("chat-id")}&after=${seen}`);
+        const data = await res.json();
+        const fresh = (data.messages || []).filter((m) => m.from !== "visitor").length;
+        resume.classList.toggle("new", fresh > 0);
+        resume.querySelector("[data-chat-new]").textContent = fresh ? "Nieuw antwoord. " : "";
+      } catch {
+        // The next round tries again.
+      }
+    };
+    resume.addEventListener("click", () => {
+      resume.classList.remove("new");
+      resume.querySelector("[data-chat-new]").textContent = "";
+      openChat("idee", resume).catch(() => {});
+    });
+    window.addEventListener("chat:started", show);
+    window.addEventListener("chat:open", () => ((chatOpen = true), show()));
+    window.addEventListener("chat:closed", () => ((chatOpen = false), show(), check()));
+    show();
+    check();
+    setInterval(check, 15000);
   }
 
   /* ---------- Movement: pixels travelled become steps ---------- */

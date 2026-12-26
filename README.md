@@ -35,6 +35,12 @@ Each visitor gets a topic of their own in Telegram once topics are allowed:
 switch on Threaded Mode for the bot in @BotFather (bot settings). You then
 answer a visitor by typing in their topic. While topics are off, messages
 arrive in the main chat and you answer with "reply" on the visitor's message.
+What you type anywhere else (the main chat, a topic Telegram opened by itself)
+is not sent: the bot asks whether it should go to the last conversation.
+
+The window itself lives in `chat/window.jsx` (React, `useChat` from the AI SDK
+and a Radix dialog). `npm run build` bundles it to `public/chat.js`, which the
+page only fetches when someone opens the chat.
 
 A third, optional variable turns on an assistant in the same window:
 

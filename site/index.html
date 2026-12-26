@@ -194,7 +194,7 @@
           <p class="after">
             Samen meestal €9.000 tot €14.000, excl. btw. Dit zijn de prijzen van AI AI Captain,
             een collectief van zelfstandige bouwers. Je werkt met mij.
-            <a href="https://aiaicaptain.nl/en/pricing">Bekijk alle stappen bij AI AI Captain (Engelstalig)</a>
+            <a href="https://aiaicaptain.nl/nl/pricing">Bekijk alle stappen bij AI AI Captain</a>
           </p>
         </section>
 
@@ -219,7 +219,7 @@
                 Heb je een idee waar je in gelooft, maar nog geen budget? Vertel het me. Als ik
                 er ook in geloof en jij er vol voor gaat, bouw ik mee in ruil voor een aandeel.
               </p>
-              <p><a class="btn" data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee%20in%20drie%20zinnen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Leg je idee voor in drie zinnen</a></p>
+              <p><a class="btn" data-chat="samen" href="mailto:mail@jonaskuiler.com?subject=Samen%20bouwen&amp;body=Wat%20ik%20wil%20bouwen%3A%0A%0AVoor%20wie%3A%0A%0AWat%20ik%20er%20zelf%20al%20in%20heb%20gestoken%3A%0A">Leg je idee voor in drie zinnen</a></p>
             </div>
           </section>
         </div>
@@ -241,7 +241,7 @@
             </details>
             <details>
               <summary>Wat als het bij echte gebruikers niet werkt?</summary>
-              <p>Dan begint het echte werk. Woov werkte in de test en viel om toen het festivalterrein volliep. Ik bouwde de server om tot hij een vol terrein aankon. Zo werk ik bij jou ook: fouten in wat ik bouwde herstel ik de eerste maand zonder kosten.</p>
+              <p>Dan begint het echte werk. Woov werkte in de test en viel om toen het festivalterrein volliep. Ik bouwde de server om tot hij een vol terrein aankon. Software wordt in stappen goed, en de eerste echte gebruikers laten zien wat de volgende stap is. Wat er na livegang gebeurt spreken we daarom vooraf af, passend bij wat je bouwt.</p>
             </details>
           </div>
         </section>
@@ -285,21 +285,11 @@
         "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
         "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
     </script>
-    <dialog class="chat" id="chat" aria-labelledby="chat-title">
-      <header>
-        <img src="jonas-480.jpg" alt="" width="40" height="40">
-        <div>
-          <h2 id="chat-title">Jonas</h2>
-          <p data-chat-state>Je bericht komt direct op mijn telefoon</p>
-        </div>
-        <button type="button" data-chat-close aria-label="Sluit de chat">×</button>
-      </header>
-      <ol class="log" data-chat-log aria-live="polite"></ol>
-      <footer>
-        <textarea data-chat-input rows="1" maxlength="2000" aria-label="Je bericht" placeholder="Schrijf een bericht"></textarea>
-        <button type="button" class="btn" data-chat-send>Stuur</button>
-      </footer>
-    </dialog>
+
+    <button type="button" class="chat-resume" data-chat-resume hidden>
+      <img src="jonas-480.jpg" alt="" width="32" height="32" />
+      <span><span data-chat-new aria-live="polite"></span>Je gesprek met Jonas</span>
+    </button>
 
     <script src="main.js" defer></script>
   </body>
