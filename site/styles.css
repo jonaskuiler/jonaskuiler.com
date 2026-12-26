@@ -762,6 +762,22 @@ ul {
   color: var(--dim);
 }
 
+/* The buttons of the offers sit on one line, whatever the length of the text. */
+.offer,
+.offer .copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.offer .copy {
+  flex: 1;
+}
+
+.offer .copy p:last-child {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
 .price {
   margin: 1rem 0 1.75rem;
   max-width: 11ch;
