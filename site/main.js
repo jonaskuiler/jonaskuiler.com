@@ -153,89 +153,353 @@
     euroEls.forEach((el) => (el.textContent = money));
     if (bar) bar.style.transform = `scaleX(${(steps % STEPS_PER_EURO) / STEPS_PER_EURO})`;
     if (meter && meter.hidden) meter.hidden = false;
-    findBySteps();
+    legacy.dig();
   };
+
+  /* ---------- Small drawings: one canvas per case ---------- */
+
+  // The same "random" numbers on every visit, so a drawing never jumps.
+  const rnd = (i) => {
+    const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const FONT = '"Golos Text", sans-serif';
+  const AMBER = "#ff8a1f";
+  const GOLD = "#ffd36b";
+  const CYAN = "#22d4ff";
+  const RED = "#ff3b2f";
+
+  // Sizes a canvas to its box and hands back what a drawing needs, or nothing
+  // while the canvas is off screen.
+  const sheet = (name) => {
+    const box = document.querySelector(`[data-demo="${name}"]`);
+    const canvas = box && box.querySelector("canvas");
+    const ctx = canvas && canvas.getContext("2d");
+    if (!ctx) return null;
+    const at = { x: 0.5, y: 0.5, over: false };
+    const place = (e) => {
+      const r = canvas.getBoundingClientRect();
+      at.x = clamp01((e.clientX - r.left) / r.width);
+      at.y = clamp01((e.clientY - r.top) / r.height);
+      at.over = true;
+    };
+    canvas.addEventListener("pointermove", place);
+    canvas.addEventListener("pointerdown", place);
+    canvas.addEventListener("pointerleave", () => (at.over = false));
+    return {
+      box,
+      at,
+      open() {
+        const r = canvas.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(r.width * dpr);
+        const h = Math.round(r.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+        ctx.setLineDash([]);
+        return { ctx, w, h, u: dpr, rect: r };
+      },
+    };
+  };
+
+  const box = (ctx, x, y, w, h, r) => {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+    else ctx.rect(x, y, w, h);
+  };
+
+  /* ---------- Rave to Save: a dance floor that moves when you do ---------- */
+
+  const rave = (() => {
+    const s = sheet("rave");
+    if (!s) return () => {};
+    const ROWS = 6;
+    const COLS = 22;
+    let beat = 0;
+
+    return (t, dt) => {
+      const o = s.open();
+      if (!o) return;
+      const { ctx, w, h, u } = o;
+      beat += dt * (2.2 + energy * 7);
+
+      // Light from above: three beams that sweep faster as the floor heats up.
+      ctx.globalCompositeOperation = "lighter";
+      [AMBER, CYAN, GOLD].forEach((color, i) => {
+        const from = w * (0.2 + i * 0.3);
+        const to = from + Math.sin(t * (0.5 + energy) + i * 2.1) * w * 0.28;
+        const spread = w * 0.09;
+        const beam = ctx.createLinearGradient(0, 0, 0, h * 0.8);
+        beam.addColorStop(0, color);
+        beam.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.globalAlpha = 0.07 + energy * 0.16;
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(from - 2 * u, 0);
+        ctx.lineTo(from + 2 * u, 0);
+        ctx.lineTo(to + spread, h * 0.8);
+        ctx.lineTo(to - spread, h * 0.8);
+        ctx.fill();
+      });
+
+      // The crowd: heads in rows, nearer rows larger. They bob on the beat,
+      // and jump when you move.
+      for (let j = 0; j < ROWS; j += 1) {
+        const depth = j / (ROWS - 1);
+        const size = (w / COLS) * (0.1 + depth * 0.14);
+        for (let i = 0; i < COLS; i += 1) {
+          const k = j * COLS + i;
+          const x = ((i + 0.5 + (rnd(k) - 0.5) * 0.7 + (j % 2) * 0.5) / COLS) * w;
+          const jump = Math.abs(Math.sin(beat + rnd(k + 500) * 6.28)) * (1.5 + energy * 13) * u * (0.6 + depth);
+          const y = h * (0.16 + depth * 0.4) - jump;
+          const lit = 0.18 + depth * 0.22 + energy * 0.5 * rnd(k + 900);
+          ctx.globalAlpha = Math.min(1, lit);
+          ctx.fillStyle = rnd(k + 300) > 0.7 ? GOLD : AMBER;
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          ctx.fill();
+          // Shoulders: a short stroke under the head.
+          ctx.globalAlpha = Math.min(1, lit) * 0.45;
+          ctx.fillRect(x - size * 1.5, y + size * 1.3, size * 3, size * 1.1);
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+
+      // The floor fades into the dark, so the count stays readable on top.
+      const floor = ctx.createLinearGradient(0, h * 0.42, 0, h);
+      floor.addColorStop(0, "rgba(7, 7, 12, 0)");
+      floor.addColorStop(0.55, "rgba(7, 7, 12, 0.86)");
+      ctx.fillStyle = floor;
+      ctx.fillRect(0, h * 0.42, w, h * 0.58);
+    };
+  })();
 
   /* ---------- Woov: friends moving over a festival site ---------- */
 
   const woov = (() => {
-    const box = document.querySelector('[data-demo="woov"]');
-    const canvas = box && box.querySelector("canvas");
-    const ctx = canvas && canvas.getContext("2d");
-    if (!ctx) return () => {};
-    const near = box.querySelector("[data-near]");
+    const s = sheet("woov");
+    if (!s) return () => {};
+    const near = s.box.querySelector("[data-near]");
     const SITE_WIDTH_M = 300;
     const friends = ["Sam", "Noor", "Daan", "Lotte"].map((name, i) => ({ name, seed: 1.7 + i * 2.31 }));
     const places = [
-      { label: "Main", x: 0.06, y: 0.12, w: 0.3, h: 0.3 },
-      { label: "Tent", x: 0.66, y: 0.5, w: 0.26, h: 0.36 },
-      { label: "Bar", x: 0.44, y: 0.1, w: 0.14, h: 0.18 },
+      { label: "MAIN STAGE", x: 0.05, y: 0.1, w: 0.3, h: 0.3, kind: "stage" },
+      { label: "TENT", x: 0.68, y: 0.5, w: 0.24, h: 0.34, kind: "tent" },
+      { label: "BAR", x: 0.45, y: 0.08, w: 0.15, h: 0.16, kind: "bar" },
+      { label: "FOOD", x: 0.1, y: 0.66, w: 0.2, h: 0.2, kind: "bar" },
     ];
-    const me = { x: 0.5, y: 0.72 };
+    const centre = (p) => [p.x + p.w / 2, p.y + p.h / 2];
+    const where = (f, t) => [
+      0.5 + 0.4 * Math.sin(t * 0.21 + f.seed) * Math.cos(t * 0.13 + f.seed * 2.0),
+      0.5 + 0.36 * Math.sin(t * 0.17 + f.seed * 1.3) * Math.cos(t * 0.09 + f.seed),
+    ];
+    s.at.y = 0.72;
     let shown = "";
 
-    const place = (e) => {
-      const r = canvas.getBoundingClientRect();
-      me.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      me.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    };
-    canvas.addEventListener("pointermove", place);
-    canvas.addEventListener("pointerdown", place);
-
     return (t) => {
-      const r = canvas.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(r.width * dpr);
-      const h = Math.round(r.height * dpr);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
+      const o = s.open();
+      if (!o) return;
+      const { ctx, w, h, u } = o;
+      const me = s.at;
+
+      // Ground: height lines around the middle of the site.
+      ctx.lineWidth = u;
+      for (let i = 1; i <= 6; i += 1) {
+        ctx.strokeStyle = `rgba(34, 212, 255, ${0.09 - i * 0.011})`;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.52, h * 0.5, w * 0.11 * i, h * 0.13 * i, 0.25, 0, Math.PI * 2);
+        ctx.stroke();
       }
-      const ink = "#22d4ff";
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = dpr;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
-      ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
-      ctx.font = `600 ${11 * dpr}px "Golos Text", sans-serif`;
+
+      // Paths between the places.
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.setLineDash([2 * u, 6 * u]);
+      ctx.lineWidth = 2 * u;
+      places.forEach((p, i) => {
+        const [ax, ay] = centre(p);
+        const [bx, by] = centre(places[(i + 1) % places.length]);
+        ctx.beginPath();
+        ctx.moveTo(ax * w, ay * h);
+        ctx.quadraticCurveTo(w * 0.52, h * 0.5, bx * w, by * h);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // The places themselves.
+      ctx.font = `700 ${9.5 * u}px ${FONT}`;
       ctx.textBaseline = "top";
+      ctx.textAlign = "left";
       places.forEach((p) => {
-        ctx.strokeRect(p.x * w, p.y * h, p.w * w, p.h * h);
-        ctx.fillText(p.label, p.x * w + 6 * dpr, p.y * h + 6 * dpr);
+        const x = p.x * w;
+        const y = p.y * h;
+        const pw = p.w * w;
+        const ph = p.h * h;
+        ctx.lineWidth = u;
+        ctx.fillStyle = "rgba(34, 212, 255, 0.07)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        if (p.kind === "stage") {
+          // A stage with its sound spreading out over the field.
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + pw, y);
+          ctx.lineTo(x + pw * 0.82, y + ph * 0.42);
+          ctx.lineTo(x + pw * 0.18, y + ph * 0.42);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          for (let i = 1; i <= 3; i += 1) {
+            const pulse = (t * 0.5 + i / 3) % 1;
+            ctx.strokeStyle = `rgba(34, 212, 255, ${0.28 * (1 - pulse)})`;
+            ctx.beginPath();
+            ctx.arc(x + pw / 2, y + ph * 0.42, pw * (0.2 + pulse * 0.5), 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.stroke();
+          }
+        } else if (p.kind === "tent") {
+          ctx.beginPath();
+          ctx.moveTo(x + pw / 2, y);
+          ctx.lineTo(x + pw, y + ph * 0.4);
+          ctx.lineTo(x + pw, y + ph);
+          ctx.lineTo(x, y + ph);
+          ctx.lineTo(x, y + ph * 0.4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+          for (let i = 1; i < 5; i += 1) {
+            ctx.beginPath();
+            ctx.moveTo(x + pw / 2, y);
+            ctx.lineTo(x + (pw * i) / 5, y + ph);
+            ctx.stroke();
+          }
+        } else {
+          box(ctx, x, y, pw, ph, 3 * u);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.fillText(p.label, x + 6 * u, y + (p.kind === "tent" ? ph * 0.5 : 6 * u));
       });
 
+      // The crowd: small lights gathered around the places.
+      for (let i = 0; i < 90; i += 1) {
+        const p = places[i % places.length];
+        const [cx, cy] = centre(p);
+        const a = rnd(i) * 6.28 + t * 0.05 * (rnd(i + 40) - 0.5);
+        const d = 0.04 + rnd(i + 80) * 0.2;
+        ctx.globalAlpha = 0.12 + 0.28 * Math.abs(Math.sin(t * 0.8 + i));
+        ctx.fillStyle = "#fff";
+        ctx.fillRect((cx + Math.cos(a) * d) * w, (cy + Math.sin(a) * d * 1.3) * h, 1.5 * u, 1.5 * u);
+      }
+      ctx.globalAlpha = 1;
+
+      // Friends, each with the way they came.
       let best = null;
       friends.forEach((f) => {
-        // Slow wandering, the same every time for a given moment.
-        f.x = 0.5 + 0.4 * Math.sin(t * 0.21 + f.seed) * Math.cos(t * 0.13 + f.seed * 2.0);
-        f.y = 0.5 + 0.36 * Math.sin(t * 0.17 + f.seed * 1.3) * Math.cos(t * 0.09 + f.seed);
+        [f.x, f.y] = where(f, t);
         const d = Math.hypot((f.x - me.x) * SITE_WIDTH_M, ((f.y - me.y) * SITE_WIDTH_M * h) / w);
         if (!best || d < best.d) best = { f, d };
       });
 
-      ctx.strokeStyle = ink;
-      ctx.beginPath();
-      ctx.moveTo(me.x * w, me.y * h);
-      ctx.lineTo(best.f.x * w, best.f.y * h);
-      ctx.stroke();
-
-      ctx.fillStyle = ink;
-      ctx.shadowColor = ink;
-      ctx.shadowBlur = 14 * dpr;
       friends.forEach((f) => {
+        for (let k = 1; k <= 8; k += 1) {
+          const [tx, ty] = where(f, t - k * 0.9);
+          ctx.globalAlpha = 0.4 * (1 - k / 9);
+          ctx.fillStyle = CYAN;
+          ctx.beginPath();
+          ctx.arc(tx * w, ty * h, 1.6 * u, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1;
+
+      // The line to whoever is nearest, with the distance on it.
+      const bx = best.f.x * w;
+      const by = best.f.y * h;
+      const mx = me.x * w;
+      const my = me.y * h;
+      ctx.strokeStyle = CYAN;
+      ctx.lineWidth = 1.5 * u;
+      ctx.setLineDash([5 * u, 5 * u]);
+      ctx.lineDashOffset = -t * 18 * u;
+      ctx.beginPath();
+      ctx.moveTo(mx, my);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = `700 ${10 * u}px ${FONT}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      friends.forEach((f) => {
+        const x = f.x * w;
+        const y = f.y * h;
+        const isNear = f === best.f;
+        if (isNear) {
+          const pulse = (t * 0.9) % 1;
+          ctx.strokeStyle = `rgba(34, 212, 255, ${0.7 * (1 - pulse)})`;
+          ctx.lineWidth = 1.5 * u;
+          ctx.beginPath();
+          ctx.arc(x, y, (10 + pulse * 14) * u, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.shadowColor = CYAN;
+        ctx.shadowBlur = (isNear ? 18 : 8) * u;
+        ctx.fillStyle = isNear ? CYAN : "#07070c";
+        ctx.strokeStyle = CYAN;
+        ctx.lineWidth = 1.5 * u;
         ctx.beginPath();
-        ctx.arc(f.x * w, f.y * h, 4 * dpr, 0, Math.PI * 2);
+        ctx.arc(x, y, 9 * u, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillText(f.name, f.x * w + 8 * dpr, f.y * h - 5 * dpr);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = isNear ? "#07070c" : CYAN;
+        ctx.fillText(f.name[0], x, y + 0.5 * u);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.textAlign = "left";
+        ctx.fillText(f.name, x + 14 * u, y);
+        ctx.textAlign = "center";
       });
 
-      // You: a square, like the counter in the corner.
-      ctx.fillStyle = "#ff8a1f";
-      ctx.shadowColor = "#ff8a1f";
-      ctx.fillRect(me.x * w - 6 * dpr, me.y * h - 6 * dpr, 12 * dpr, 12 * dpr);
+      // The distance, halfway along the line, when there is room for it.
+      const label = `${Math.round(best.d)} m`;
+      const apart = Math.hypot(bx - mx, by - my) > 90 * u;
+      const lx = (mx + bx) / 2;
+      const ly = (my + by) / 2;
+      const lw = ctx.measureText(label).width + 12 * u;
+      ctx.fillStyle = "#07070c";
+      ctx.strokeStyle = CYAN;
+      ctx.lineWidth = u;
+      if (apart) {
+        box(ctx, lx - lw / 2, ly - 9 * u, lw, 18 * u, 9 * u);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = CYAN;
+        ctx.fillText(label, lx, ly + 0.5 * u);
+      }
+
+      // You: a square, like the counter in the corner, with a ring going out.
+      const ring = (t * 0.6) % 1;
+      ctx.strokeStyle = `rgba(255, 138, 31, ${0.8 * (1 - ring)})`;
+      ctx.lineWidth = 1.5 * u;
+      ctx.beginPath();
+      ctx.arc(mx, my, (8 + ring * 26) * u, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = AMBER;
+      ctx.shadowColor = AMBER;
+      ctx.shadowBlur = 16 * u;
+      ctx.fillRect(mx - 7 * u, my - 7 * u, 14 * u, 14 * u);
       ctx.shadowBlur = 0;
       ctx.fillStyle = "#07070c";
-      ctx.fillRect(me.x * w - 2 * dpr, me.y * h - 2 * dpr, 4 * dpr, 4 * dpr);
+      ctx.fillRect(mx - 2.5 * u, my - 2.5 * u, 5 * u, 5 * u);
 
       const text = `${best.f.name} is ${Math.round(best.d)} meter verderop`;
       if (text !== shown) {
@@ -248,64 +512,290 @@
   /* ---------- Proefrit: the agent speaks as you pass ---------- */
 
   const rit = (() => {
-    const box = document.querySelector('[data-demo="rit"]');
-    if (!box) return () => {};
-    const car = box.querySelector("[data-car]");
-    const say = box.querySelector("[data-say]");
-    const spots = [...box.querySelectorAll(".spot")];
+    const s = sheet("rit");
+    if (!s) return () => {};
+    const say = s.box.querySelector("[data-say]");
     const lines = [
-      { at: 0.22, text: "“Hier past een week boodschappen in.”" },
-      { at: 0.52, text: "“De auto remt zelf als er iemand oversteekt.”" },
-      { at: 0.82, text: "“Vanaf hier houdt hij zelf afstand.”" },
+      { at: 0.22, name: "SUPERMARKT", kind: "shop", text: "“Hier past een week boodschappen in.”" },
+      { at: 0.52, name: "SCHOOL", kind: "school", text: "“De auto remt zelf als er iemand oversteekt.”" },
+      { at: 0.82, name: "SNELWEG", kind: "sign", text: "“Vanaf hier houdt hij zelf afstand.”" },
     ];
     let shown = null;
+    let lit = [0, 0, 0];
 
-    return () => {
-      const r = box.getBoundingClientRect();
+    return (t, dt) => {
+      const r = s.box.getBoundingClientRect();
       const vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
       // The drive runs while the panel crosses the middle of the screen.
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.7)));
-      car.style.left = `${4 + p * 92}%`;
+      const p = clamp01((vh * 0.85 - r.top) / (vh * 0.7));
       const x = 0.04 + p * 0.92;
       const hit = lines.findIndex((line) => Math.abs(line.at - x) < 0.09);
-      if (hit === shown) return;
-      shown = hit;
-      spots.forEach((spot, i) => spot.classList.toggle("on", i === hit));
-      say.textContent = hit < 0 ? "Scroll om te rijden" : lines[hit].text;
+      if (hit !== shown) {
+        shown = hit;
+        say.textContent = hit < 0 ? "Scroll om te rijden" : lines[hit].text;
+      }
+
+      const o = s.open();
+      if (!o) return;
+      const { ctx, w, h, u } = o;
+      const road = h * 0.8;
+      lit = lit.map((v, i) => v + ((i === hit ? 1 : 0) - v) * Math.min(1, dt * 8));
+
+      // Night sky and a far skyline that slides by slower than the road.
+      for (let i = 0; i < 26; i += 1) {
+        ctx.globalAlpha = 0.25 + 0.35 * Math.abs(Math.sin(t * 0.7 + i * 1.9));
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(rnd(i) * w, rnd(i + 60) * h * 0.4, u, u);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+      for (let i = 0; i < 22; i += 1) {
+        const bw = (0.03 + rnd(i + 10) * 0.05) * w;
+        const bh = (0.08 + rnd(i + 20) * 0.26) * h;
+        const bx = ((i / 22) * 1.3 - p * 0.25) * w;
+        ctx.fillRect(bx, road - bh, bw, bh);
+      }
+
+      // The three places the agent knows about.
+      ctx.font = `700 ${9.5 * u}px ${FONT}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      lines.forEach((line, i) => {
+        const on = lit[i];
+        const cx = line.at * w;
+        const bw = w * 0.15;
+        const bh = h * 0.38;
+        const top = road - bh;
+        ctx.lineWidth = 1.5 * u;
+        ctx.strokeStyle = on > 0.05 ? GOLD : "rgba(255, 255, 255, 0.45)";
+        ctx.fillStyle = `rgba(255, 211, 107, ${0.05 + on * 0.3})`;
+        ctx.shadowColor = GOLD;
+        ctx.shadowBlur = on * 22 * u;
+        ctx.beginPath();
+        if (line.kind === "shop") {
+          ctx.rect(cx - bw / 2, top + bh * 0.25, bw, bh * 0.75);
+        } else if (line.kind === "school") {
+          ctx.moveTo(cx - bw / 2, road);
+          ctx.lineTo(cx - bw / 2, top + bh * 0.4);
+          ctx.lineTo(cx, top);
+          ctx.lineTo(cx + bw / 2, top + bh * 0.4);
+          ctx.lineTo(cx + bw / 2, road);
+          ctx.closePath();
+        } else {
+          ctx.rect(cx - bw / 2, top, bw, bh * 0.42);
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        if (line.kind === "shop") {
+          // Awning and a row of windows.
+          ctx.moveTo(cx - bw / 2 - 4 * u, top + bh * 0.25);
+          ctx.lineTo(cx + bw / 2 + 4 * u, top + bh * 0.25);
+          for (let k = 0; k < 4; k += 1) ctx.rect(cx - bw * 0.4 + k * bw * 0.22, top + bh * 0.5, bw * 0.14, bh * 0.28);
+        } else if (line.kind === "school") {
+          ctx.rect(cx - bw * 0.08, road - bh * 0.3, bw * 0.16, bh * 0.3);
+          ctx.moveTo(cx + bw * 0.07, top + bh * 0.38);
+          ctx.arc(cx, top + bh * 0.38, bw * 0.07, 0, Math.PI * 2);
+        } else {
+          // A gantry over the road with an arrow on its sign.
+          ctx.moveTo(cx - bw * 0.42, top + bh * 0.42);
+          ctx.lineTo(cx - bw * 0.42, road);
+          ctx.moveTo(cx + bw * 0.42, top + bh * 0.42);
+          ctx.lineTo(cx + bw * 0.42, road);
+          ctx.moveTo(cx - bw * 0.2, top + bh * 0.21);
+          ctx.lineTo(cx + bw * 0.2, top + bh * 0.21);
+          ctx.lineTo(cx + bw * 0.1, top + bh * 0.11);
+          ctx.moveTo(cx + bw * 0.2, top + bh * 0.21);
+          ctx.lineTo(cx + bw * 0.1, top + bh * 0.31);
+        }
+        ctx.stroke();
+        ctx.fillStyle = on > 0.5 ? GOLD : "rgba(255, 255, 255, 0.6)";
+        ctx.fillText(line.name, cx, road + h * 0.095);
+      });
+
+      // The road, with its stripes running under the car.
+      ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.fillRect(0, road, w, h * 0.075);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+      ctx.lineWidth = u;
+      ctx.beginPath();
+      ctx.moveTo(0, road);
+      ctx.lineTo(w, road);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 2 * u;
+      ctx.setLineDash([14 * u, 14 * u]);
+      ctx.lineDashOffset = p * w * 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, road + h * 0.04);
+      ctx.lineTo(w, road + h * 0.04);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // The car, its headlights, and the signal that tells it where it is.
+      const cx = x * w;
+      const cw = 46 * u;
+      const ch = 12 * u;
+      const cy = road + h * 0.02;
+      const beam = ctx.createLinearGradient(cx, 0, cx + cw * 3.2, 0);
+      beam.addColorStop(0, "rgba(255, 211, 107, 0.5)");
+      beam.addColorStop(1, "rgba(255, 211, 107, 0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(cx + cw / 2, cy - ch * 0.6);
+      ctx.lineTo(cx + cw * 3.2, cy - ch * 2.2);
+      ctx.lineTo(cx + cw * 3.2, cy + ch * 0.4);
+      ctx.lineTo(cx + cw / 2, cy - ch * 0.2);
+      ctx.fill();
+
+      const ping = (t * 0.8) % 1;
+      ctx.strokeStyle = `rgba(255, 211, 107, ${0.6 * (1 - ping)})`;
+      ctx.lineWidth = 1.5 * u;
+      ctx.beginPath();
+      ctx.arc(cx, cy - ch * 1.6, (6 + ping * 20) * u, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.fillStyle = GOLD;
+      ctx.shadowColor = GOLD;
+      ctx.shadowBlur = 16 * u;
+      box(ctx, cx - cw / 2, cy - ch, cw, ch, 4 * u);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - cw * 0.3, cy - ch);
+      ctx.lineTo(cx - cw * 0.16, cy - ch * 1.85);
+      ctx.lineTo(cx + cw * 0.14, cy - ch * 1.85);
+      ctx.lineTo(cx + cw * 0.3, cy - ch);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#07070c";
+      [-0.28, 0.28].forEach((side) => {
+        ctx.beginPath();
+        ctx.arc(cx + cw * side, cy, 5 * u, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.strokeStyle = GOLD;
+      ctx.lineWidth = 1.5 * u;
+      [-0.28, 0.28].forEach((side) => {
+        ctx.beginPath();
+        ctx.arc(cx + cw * side, cy, 5 * u, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // The voice: a waveform over the car while the agent speaks.
+      const voice = Math.max(...lit);
+      if (voice > 0.02) {
+        ctx.fillStyle = GOLD;
+        for (let k = -4; k <= 4; k += 1) {
+          const tall = (3 + Math.abs(Math.sin(t * 9 + k * 1.3)) * 13 * (1 - Math.abs(k) / 6)) * voice * u;
+          ctx.fillRect(cx + k * 5 * u - u, cy - ch * 3.6 - tall, 2.5 * u, tall * 2);
+        }
+      }
     };
   })();
 
   /* ---------- Legacy: find the decisions hidden in the old system ---------- */
 
-  const cellBox = document.querySelector("[data-cells]");
-  const foundEl = document.querySelector("[data-found]");
-  const cells = [];
-  let found = 0;
+  const legacy = (() => {
+    const s = sheet("legacy");
+    const foundEl = document.querySelector("[data-found]");
+    if (!s || !foundEl) return { draw() {}, dig() {} };
+    const ROWS = 13;
+    const DECISIONS = 40;
 
-  const find = (cell) => {
-    if (!cell || cell.classList.contains("on")) return;
-    cell.classList.add("on");
-    found += 1;
-    foundEl.textContent = found;
-  };
+    // The old system as lines of code: bars of different lengths, some indented.
+    const bars = [];
+    for (let row = 0; row < ROWS; row += 1) {
+      let x = 0.03 + Math.floor(rnd(row + 7) * 3) * 0.035;
+      let n = 0;
+      while (x < 0.93) {
+        const len = Math.min(0.97 - x, 0.035 + rnd(row * 31 + n) * 0.11);
+        bars.push({ row, x, len, found: 0, order: rnd(row * 53 + n * 7 + 1) });
+        x += len + 0.012;
+        n += 1;
+      }
+    }
+    // Forty of them are decisions. Nothing shows which, until they are found.
+    const hidden = [...bars].sort((a, b) => a.order - b.order).slice(0, DECISIONS);
+    hidden.forEach((bar) => (bar.decision = true));
+    let found = 0;
+    let now = 0;
 
-  if (cellBox && foundEl) {
-    for (let i = 0; i < 40; i += 1) cells.push(cellBox.appendChild(document.createElement("span")));
-    const touch = (e) => {
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      if (el && el.parentNode === cellBox) find(el);
+    const find = (bar) => {
+      if (!bar || bar.found) return;
+      bar.found = now || 0.001;
+      found += 1;
+      foundEl.textContent = found;
     };
-    cellBox.addEventListener("pointermove", touch);
-    cellBox.addEventListener("pointerdown", touch);
-  }
 
-  // Moving anywhere on the page digs too: one decision per 60 steps, in a fixed scattered order.
-  function findBySteps() {
-    if (!cells.length) return;
-    const due = Math.min(cells.length, Math.floor(steps / 60));
-    for (let i = 0; i < due; i += 1) find(cells[(i * 17 + 5) % cells.length]);
-  }
+    return {
+      // Moving anywhere on the page digs too: one decision per 60 steps.
+      dig() {
+        const due = Math.min(hidden.length, Math.floor(steps / 60));
+        for (let i = 0; i < due; i += 1) find(hidden[i]);
+      },
+      draw(t) {
+        now = t;
+        const o = s.open();
+        if (!o) return;
+        const { ctx, w, h, u } = o;
+        const me = s.at;
+        const rowH = h / (ROWS + 1);
+        const thick = Math.max(3 * u, rowH * 0.42);
+        const scan = (t * 0.07) % 1.2;
+
+        if (me.over) {
+          // A lamp where the pointer is.
+          const lamp = ctx.createRadialGradient(me.x * w, me.y * h, 0, me.x * w, me.y * h, w * 0.2);
+          lamp.addColorStop(0, "rgba(255, 59, 47, 0.2)");
+          lamp.addColorStop(1, "rgba(255, 59, 47, 0)");
+          ctx.fillStyle = lamp;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        bars.forEach((bar) => {
+          const x = bar.x * w;
+          const y = (bar.row + 1) * rowH - thick / 2;
+          const mid = bar.x + bar.len / 2;
+          const close = me.over ? Math.hypot((mid - me.x) * w, ((bar.row + 1) / (ROWS + 1) - me.y) * h) / w : 9;
+          if (bar.decision && close < 0.1) find(bar);
+          // The beam that passes over lifts each line for a moment.
+          const swept = Math.max(0, 1 - Math.abs(mid - scan) * 9);
+          if (bar.found) {
+            const age = clamp01((t - bar.found) * 2.5);
+            ctx.shadowColor = RED;
+            ctx.shadowBlur = (10 + (1 - age) * 26) * u;
+            ctx.fillStyle = RED;
+            ctx.globalAlpha = 1;
+            box(ctx, x, y, bar.len * w, thick, thick / 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#fff";
+            ctx.globalAlpha = 0.9;
+            ctx.beginPath();
+            ctx.arc(x + thick / 2, y + thick / 2, thick * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.globalAlpha = 0.1 + rnd(bar.order * 99) * 0.1 + swept * 0.16 + Math.max(0, 0.3 - close) * 1.2;
+            ctx.fillStyle = "#fff";
+            box(ctx, x, y, bar.len * w, thick, thick / 2);
+            ctx.fill();
+          }
+        });
+        ctx.globalAlpha = 1;
+
+        // The beam itself.
+        const beam = ctx.createLinearGradient((scan - 0.08) * w, 0, scan * w, 0);
+        beam.addColorStop(0, "rgba(255, 59, 47, 0)");
+        beam.addColorStop(1, "rgba(255, 59, 47, 0.16)");
+        ctx.fillStyle = beam;
+        ctx.fillRect((scan - 0.08) * w, 0, 0.08 * w, h);
+        ctx.fillStyle = "rgba(255, 59, 47, 0.7)";
+        ctx.fillRect(scan * w, 0, u, h);
+      },
+    };
+  })();
 
   /* ---------- Entrances ---------- */
 
@@ -568,8 +1058,10 @@
 
     showSteps();
     fill();
+    rave(now / 1000, dt);
     woov(now / 1000);
-    rit();
+    rit(now / 1000, dt);
+    legacy.draw(now / 1000);
 
     if (!calm.matches) {
       const rounded = Math.round(energy * 50) / 50;

@@ -455,6 +455,16 @@ ul {
 }
 
 /* Rave to Save: your own count */
+.count canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.count .n,
+.count .bar {
+  position: relative;
+}
+
 .count {
   display: flex;
   flex-direction: column;
@@ -486,75 +496,6 @@ ul {
   box-shadow: 0 0 1rem var(--amber);
   transform: scaleX(0);
   transform-origin: left;
-}
-
-/* Proefrit: the car drives as you scroll */
-.road::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 26%;
-  border-top: 2px dashed var(--ink);
-}
-
-.spot {
-  position: absolute;
-  bottom: calc(26% + 1.1rem);
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--ink);
-  background: var(--ground);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.3;
-  transform: translateX(-50%);
-  transition:
-    background 0.3s,
-    color 0.3s;
-}
-
-.spot::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  height: 1.1rem;
-  border-left: 1px solid var(--ink);
-}
-
-.spot.on {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #07070c;
-  box-shadow: 0 0 1.2rem rgba(255, 211, 107, 0.7);
-}
-
-.car {
-  position: absolute;
-  left: 0;
-  bottom: calc(26% - 0.45rem);
-  width: 1.9rem;
-  height: 0.9rem;
-  margin-left: -0.95rem;
-  background: var(--gold);
-  box-shadow: 0 0 1.2rem var(--gold);
-}
-
-/* Legacy: decisions hidden in the old system */
-.cells {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--ground);
-}
-
-.cells span {
-  background: var(--rule);
-  transition: background 0.5s;
-}
-
-.cells span.on {
-  background: var(--red);
-  box-shadow: 0 0 1rem rgba(255, 59, 47, 0.8);
 }
 
 /* Brand names: one line that keeps moving, faster when you do. */
