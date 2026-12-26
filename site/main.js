@@ -20,6 +20,7 @@
     const texts = {
       idee: "Hoi Jonas, ik heb een idee." + fields,
       dag: "Hoi Jonas, ik wil beginnen met één dag verkennen." + fields,
+      maand: "Hoi Jonas, ik wil mijn website of app elke maand beter maken.\n\nWat het is:\nWie het bouwde:\nWat er beter moet:",
     };
     document.querySelectorAll("a[data-chat]").forEach((a) => {
       a.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texts[a.dataset.chat] || texts.idee)}`;
@@ -268,14 +269,22 @@
   /* ---------- Statements that fill in word by word ---------- */
 
   const fills = [...document.querySelectorAll("[data-fill]")].map((el) => {
-    const words = el.textContent.trim().split(/\s+/);
+    // A <br> in the markup is kept, so a statement can set its own line break.
+    const parts = [...el.childNodes];
     el.textContent = "";
-    const spans = words.map((word, i) => {
-      const span = document.createElement("span");
-      span.className = "w";
-      span.textContent = word;
-      el.append(span, i < words.length - 1 ? " " : "");
-      return span;
+    const spans = [];
+    parts.forEach((node) => {
+      if (node.nodeName === "BR") {
+        el.append(node);
+        return;
+      }
+      node.textContent.trim().split(/\s+/).filter(Boolean).forEach((word) => {
+        const span = document.createElement("span");
+        span.className = "w";
+        span.textContent = word;
+        el.append(span, " ");
+        spans.push(span);
+      });
     });
     return { el, spans, lit: -1 };
   });

@@ -784,9 +784,28 @@ ul {
 }
 
 .why .lead {
-  max-width: 30rem;
+  max-width: 44rem;
   margin-top: 0;
   font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  text-wrap: balance;
+}
+
+/* Two sentences, two lines. On a phone the break goes and the lines balance. */
+.say.why h2.big {
+  max-width: none;
+  margin-left: -0.035em;
+  font-size: clamp(2.25rem, 6.1vw, 6rem);
+  text-wrap: balance;
+}
+
+.why h2.big br {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .why h2.big br {
+    display: inline;
+  }
 }
 
 .say h2.big {
