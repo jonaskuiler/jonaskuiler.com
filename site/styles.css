@@ -436,6 +436,17 @@ ul {
   height: 100%;
 }
 
+/* The 3D scene, once it has loaded, takes the place of the flat drawing.
+   Sideways drags look around; up and down still scrolls the page. */
+.stage canvas.viz {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.demo[data-live] .stage canvas:not(.viz) {
+  display: none;
+}
+
 .cap {
   display: flex;
   justify-content: space-between;

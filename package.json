@@ -5,7 +5,7 @@
   "description": "jonaskuiler.com",
   "author": "Jonas Kuiler",
   "scripts": {
-    "build": "rm -rf public && cp -R site public && esbuild chat/window.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=public/chat.js",
+    "build": "rm -rf public && cp -R site public && esbuild chat/window.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=public/chat.js && esbuild viz/scenes.js --bundle --minify --format=esm --outfile=public/viz.js",
     "start": "npx --yes serve site"
   },
   "dependencies": {
@@ -16,7 +16,8 @@
     "@vercel/functions": "^4.0.8",
     "ai": "^7.1.20",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
