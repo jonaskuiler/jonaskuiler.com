@@ -8,12 +8,16 @@
 
 :root {
   color-scheme: dark;
-  /* House style: the black and white of the JK mark. No other colour. */
-  --ground: #16161d;
+  /* Glowing bands: near-black ground, amber against cyan. The JK mark stays black and white. */
+  --ground: #07070c;
   --ink: #fff;
-  --dim: #b9b9c4;
-  --rule: rgba(255, 255, 255, 0.28);
-  --accent: #fff;
+  --dim: #b9b9c9;
+  --rule: rgba(255, 255, 255, 0.2);
+  --amber: #ff8a1f;
+  --gold: #ffd36b;
+  --cyan: #22d4ff;
+  --red: #ff3b2f;
+  --accent: var(--amber);
   --gutter: clamp(20px, 4.5vw, 72px);
   --measure: 36rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -110,11 +114,13 @@ ul {
   background:
     linear-gradient(
       176deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.22) 44%,
-      rgba(255, 255, 255, 0.8) 53%,
-      rgba(255, 255, 255, 0.22) 61%,
-      transparent 76%
+      transparent 22%,
+      rgba(255, 59, 47, 0.35) 32%,
+      rgba(255, 138, 31, 0.75) 45%,
+      rgba(255, 211, 107, 0.9) 50%,
+      rgba(255, 138, 31, 0.3) 56%,
+      rgba(34, 212, 255, 0.7) 66%,
+      transparent 78%
     ),
     var(--ground);
 }
@@ -172,8 +178,8 @@ ul {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to bottom, rgba(22, 22, 29, 0.82), rgba(22, 22, 29, 0) 34%),
-    linear-gradient(to top, var(--ground) 8%, rgba(22, 22, 29, 0.72) 38%, rgba(22, 22, 29, 0) 72%);
+    linear-gradient(to bottom, rgba(7, 7, 12, 0.6), rgba(7, 7, 12, 0) 26%),
+    linear-gradient(to top, var(--ground) 6%, rgba(7, 7, 12, 0.6) 34%, rgba(7, 7, 12, 0) 72%);
 }
 
 .hook {
@@ -237,9 +243,10 @@ ul {
 .btn {
   display: inline-block;
   padding: 0.85rem 1.25rem;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--ground);
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: #07070c;
+  box-shadow: 0 0 2.5rem rgba(255, 138, 31, 0.5);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -255,19 +262,28 @@ ul {
 }
 
 .ground .btn {
-  color: var(--ground);
+  color: #07070c;
+}
+
+/* The promise in the headline is lit by the bands. */
+.hook .line:nth-child(2) > span {
+  background: linear-gradient(90deg, var(--amber), var(--gold) 45%, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1.4rem rgba(255, 138, 31, 0.45));
 }
 
 /* Everything between hero and contact */
 .ground,
 .page {
-  --ground: #fff;
-  --ink: #16161d;
-  --dim: #5d5d69;
-  --rule: rgba(22, 22, 29, 0.2);
-  --accent: #16161d;
+  --ground: #0b0b12;
+  --ink: #fff;
+  --dim: #b9b9c9;
+  --rule: rgba(255, 255, 255, 0.18);
+  --accent: var(--amber);
   position: relative;
-  background: var(--ground);
+  background: rgba(7, 7, 12, 0.82);
   color: var(--ink);
 }
 
@@ -378,9 +394,30 @@ ul {
 
 /* Each case has one small thing to do. A plate: 1px edge, square corners. */
 .demo {
+  --c: var(--amber);
+  align-self: start;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--c);
+  background: rgba(7, 7, 12, 0.6);
+  box-shadow: 0 -1.2rem 2.6rem -1.2rem var(--c);
+}
+
+.demo[data-demo="woov"] {
+  --c: var(--cyan);
+}
+
+.demo[data-demo="rit"] {
+  --c: var(--gold);
+}
+
+.demo[data-demo="legacy"] {
+  --c: var(--red);
+}
+
+.what {
   max-width: 30rem;
-  margin-top: 1.5rem;
-  border: 1px solid var(--ink);
+  margin-top: 1.25rem;
+  text-wrap: pretty;
 }
 
 .demo[hidden] {
@@ -389,7 +426,7 @@ ul {
 
 .stage {
   position: relative;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
@@ -404,7 +441,8 @@ ul {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 0.75rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule);
+  color: var(--c);
   font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -425,11 +463,14 @@ ul {
 }
 
 .count .n {
-  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-size: clamp(4rem, 12vw, 10rem);
   font-weight: calc(640 + var(--energy) * 260);
   font-variant-numeric: tabular-nums;
   line-height: 0.9;
   letter-spacing: -0.045em;
+  text-shadow:
+    0 0 calc(1.2rem + var(--energy) * 3.5rem) rgba(255, 138, 31, 0.9),
+    0 0 0.25rem var(--gold);
 }
 
 .bar {
@@ -441,7 +482,8 @@ ul {
 .bar span {
   display: block;
   height: 100%;
-  background: var(--ink);
+  background: var(--amber);
+  box-shadow: 0 0 1rem var(--amber);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -479,8 +521,10 @@ ul {
 }
 
 .spot.on {
-  background: var(--ink);
-  color: var(--ground);
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #07070c;
+  box-shadow: 0 0 1.2rem rgba(255, 211, 107, 0.7);
 }
 
 .car {
@@ -490,7 +534,8 @@ ul {
   width: 1.9rem;
   height: 0.9rem;
   margin-left: -0.95rem;
-  background: var(--ink);
+  background: var(--gold);
+  box-shadow: 0 0 1.2rem var(--gold);
 }
 
 /* Legacy: decisions hidden in the old system */
@@ -508,7 +553,8 @@ ul {
 }
 
 .cells span.on {
-  background: var(--ink);
+  background: var(--red);
+  box-shadow: 0 0 1rem rgba(255, 59, 47, 0.8);
 }
 
 /* Brand names: one line that keeps moving, faster when you do. */
@@ -599,7 +645,20 @@ ul {
 
 .steps li {
   padding: 1.5rem 0 2.25rem;
-  border-top: 1px solid var(--ink);
+  border-top: 3px solid var(--c, var(--amber));
+  box-shadow: 0 -1.2rem 2.6rem -1.4rem var(--c, var(--amber));
+}
+
+.steps li:nth-child(2) {
+  --c: var(--gold);
+}
+
+.steps li:nth-child(3) {
+  --c: var(--cyan);
+}
+
+.steps li .price {
+  color: var(--c, var(--amber));
 }
 
 .steps h3 {
@@ -626,7 +685,9 @@ ul {
 }
 
 .after {
+  max-width: var(--measure);
   margin-top: 1.5rem;
+  color: var(--dim);
 }
 
 /* Questions before you mail */
@@ -711,8 +772,14 @@ ul {
   color: var(--dim);
 }
 
+.why .lead {
+  max-width: 30rem;
+  margin-top: 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+}
+
 .say h2.big {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   color: var(--ink);
   font-size: clamp(2.25rem, 6.4vw, 6rem);
   line-height: 0.98;
@@ -765,8 +832,8 @@ ul {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to bottom, var(--ground), rgba(22, 22, 29, 0) 30%),
-    linear-gradient(to top, var(--ground) 12%, rgba(22, 22, 29, 0.74) 55%, rgba(22, 22, 29, 0) 88%);
+    linear-gradient(to bottom, var(--ground), rgba(7, 7, 12, 0) 30%),
+    linear-gradient(to top, var(--ground) 12%, rgba(7, 7, 12, 0.74) 55%, rgba(7, 7, 12, 0) 88%);
 }
 
 .alt {
@@ -843,7 +910,7 @@ ul {
   gap: 0.6rem;
   padding: 0.45rem 0.75rem;
   border: 1px solid var(--ink);
-  background: rgba(22, 22, 29, 0.94);
+  background: rgba(7, 7, 12, 0.94);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 700;
@@ -944,7 +1011,7 @@ ul {
 
 @media (min-width: 60em) {
   .case {
-    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, var(--measure));
+    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.15fr);
     column-gap: clamp(1.5rem, 3vw, 3rem);
     padding: 3rem 0 4rem;
   }
