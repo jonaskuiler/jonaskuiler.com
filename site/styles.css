@@ -744,7 +744,7 @@ ul {
   text-wrap: pretty;
 }
 
-/* The two offers, side by side */
+/* The offers, side by side */
 .offers {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1090,8 +1090,13 @@ ul {
   }
 
   .offers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--rule);
+  }
+
+  /* Three columns are narrower than two, so the big line steps down. */
+  .offers .price {
+    font-size: clamp(2.25rem, 3.9vw, 4rem);
   }
 
   .steps {
