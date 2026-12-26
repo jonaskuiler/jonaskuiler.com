@@ -32,7 +32,7 @@ const paths = {
   },
   site: {
     opener: "Hoi! Voor wie of wat is de website, en wat heb je al aan tekst en foto’s?",
-    about: "Je website in één dag · €400 tot €1.000",
+    about: "Website in één dag · €400 tot €1.000",
   },
   maand: { opener: "Hoi! Om welke website of app gaat het, en wat moet er beter?" },
   samen: { opener: "Hoi! Vertel in drie zinnen wat je wilt bouwen, en wat je er zelf al in hebt gestoken." },
