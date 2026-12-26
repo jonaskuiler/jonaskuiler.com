@@ -56,7 +56,7 @@
 
       <div class="ground">
         <section class="say why" aria-labelledby="why">
-          <h2 class="big" id="why" data-fill>In de test werkte het. Toen liep het festival vol.</h2>
+          <h2 class="big" id="why" data-fill>In de test werkte het.<br> Toen liep het festival vol.</h2>
           <p class="lead">
             Het idee is zelden het probleem. Het afmaken wel. Ik zet een eerste versie bij echte
             gebruikers en bouw door tot hij het houdt.
@@ -187,7 +187,7 @@
               <span class="num" aria-hidden="true">3</span>
               <h3>Live</h3>
               <p class="meta">Bij echte gebruikers</p>
-              <p class="price">€5.000 tot €10.000</p>
+              <p class="price">€5.000–€10.000</p>
               <p>De prijs staat vast na het verkennen.</p>
             </li>
           </ol>
@@ -207,16 +207,17 @@
                 Drie dagen werk per maand aan je website of app, ook als iemand anders hem
                 bouwde. Minimaal drie maanden, daarna per maand opzegbaar.
               </p>
+              <p><a class="btn" data-chat="maand" href="mailto:mail@jonaskuiler.com?subject=Elke%20maand%20beter&amp;body=Wat%20het%20is%3A%0A%0AWie%20het%20bouwde%3A%0A%0AWat%20er%20beter%20moet%3A%0A">Vertel wat er beter moet</a></p>
             </div>
           </section>
 
           <section class="offer" aria-labelledby="equity" data-reveal>
-            <h2 id="equity">Meebouwen voor aandelen</h2>
+            <h2 id="equity">Samen bouwen</h2>
             <p class="price">Vet idee, geen geld</p>
             <div class="copy">
               <p>
-                Geloof je in je idee, maar is er geen budget? Dan bouw ik mee voor aandelen.
-                Alleen als ik erin geloof en jij er vol voor gaat.
+                Heb je een idee waar je in gelooft, maar nog geen budget? Vertel het me. Als ik
+                er ook in geloof en jij er vol voor gaat, bouw ik mee in ruil voor een aandeel.
               </p>
               <p><a class="btn" data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee%20in%20drie%20zinnen&amp;body=Wat%20ik%20wil%20maken%3A%0A%0AVoor%20wie%3A%0A%0AWanneer%20het%20af%20moet%3A%0A">Leg je idee voor in drie zinnen</a></p>
             </div>
@@ -227,10 +228,6 @@
           <h2 class="title" id="faq" data-reveal>Voordat je een bericht stuurt</h2>
           <div class="qa">
             <details>
-              <summary>Waar zit ik aan vast?</summary>
-              <p>Aan één stap tegelijk. Na elke stap kun je stoppen.</p>
-            </details>
-            <details>
               <summary>Hoe snel staat er iets?</summary>
               <p>Ik kan per direct beginnen. Na één dag weet je wat ik zou bouwen, drie werkdagen later heb je een werkend prototype.</p>
             </details>
@@ -240,7 +237,7 @@
             </details>
             <details>
               <summary>Pas je in ons team?</summary>
-              <p>Ja. Rave to Save en de proefrit bouwde ik met studio Robot Kittens, voor hun klanten. Ik werk onder jullie naam en teken een geheimhoudingsverklaring.</p>
+              <p>Ja, zo werk ik meestal. Rave to Save voor Desperados en de voice agent voor de proefrit bouwde ik samen met studio Robot Kittens. Voor GrandVision, Justlease en Governance.com bouwde ik mee in hun eigen teams. Ik werk onder jullie naam en teken een geheimhoudingsverklaring.</p>
             </details>
             <details>
               <summary>Wat als het bij echte gebruikers niet werkt?</summary>
@@ -249,7 +246,10 @@
           </div>
         </section>
 
-        <section class="say" aria-labelledby="who">
+        <section class="say who" aria-labelledby="who">
+          <img class="portrait" src="jonas.jpg" srcset="jonas-480.jpg 480w, jonas.jpg 960w"
+            sizes="(min-width: 56em) 26rem, 70vw" width="960" height="1344" alt="Jonas Kuiler"
+            loading="lazy" decoding="async" data-reveal>
           <h2 id="who" data-reveal>Wie ik ben</h2>
           <p class="big" data-fill>
             Ik ben Jonas. Sinds de jaren 90 zit ik overal waar een computer staat of knoppen zijn
@@ -285,6 +285,22 @@
         "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
         "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
     </script>
+    <dialog class="chat" id="chat" aria-labelledby="chat-title">
+      <header>
+        <img src="jonas-480.jpg" alt="" width="40" height="40">
+        <div>
+          <h2 id="chat-title">Jonas</h2>
+          <p data-chat-state>Je bericht komt direct op mijn telefoon</p>
+        </div>
+        <button type="button" data-chat-close aria-label="Sluit de chat">×</button>
+      </header>
+      <ol class="log" data-chat-log aria-live="polite"></ol>
+      <footer>
+        <textarea data-chat-input rows="1" maxlength="2000" aria-label="Je bericht" placeholder="Schrijf een bericht"></textarea>
+        <button type="button" class="btn" data-chat-send>Stuur</button>
+      </footer>
+    </dialog>
+
     <script src="main.js" defer></script>
   </body>
 </html>

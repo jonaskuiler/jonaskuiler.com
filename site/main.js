@@ -20,12 +20,158 @@
     const texts = {
       idee: "Hoi Jonas, ik heb een idee." + fields,
       dag: "Hoi Jonas, ik wil beginnen met één dag verkennen." + fields,
+      maand: "Hoi Jonas, ik wil mijn website of app elke maand beter maken.\n\nWat het is:\nWie het bouwde:\nWat er beter moet:",
     };
     document.querySelectorAll("a[data-chat]").forEach((a) => {
       a.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texts[a.dataset.chat] || texts.idee)}`;
       a.target = "_blank";
       a.rel = "noopener";
     });
+  }
+
+  /* ---------- Chat: every contact button opens a window to Jonas ---------- */
+  // The window only takes over when the relay answers that it is live.
+  // Until then a button keeps its own link, so nothing is sent into nothing.
+
+  const chat = document.getElementById("chat");
+  if (chat && typeof chat.showModal === "function") {
+    const API = "/api/chat";
+    const log = chat.querySelector("[data-chat-log]");
+    const input = chat.querySelector("[data-chat-input]");
+    const state = chat.querySelector("[data-chat-state]");
+    const openers = {
+      idee: "Hoi! Wat wil je maken, en voor wie?",
+      dag: "Hoi! Vertel in een paar zinnen wat je wilt verkennen, dan plannen we de dag.",
+      maand: "Hoi! Om welke website of app gaat het, en wat moet er beter?",
+    };
+
+    let id = "";
+    try {
+      id = localStorage.getItem("chat-id") || "";
+      if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem("chat-id", id);
+      }
+    } catch (error) {
+      id = "";
+    }
+
+    let live = null; // unknown until the relay has answered
+    let last = 0;
+    let topic = "";
+    let timer = 0;
+    let asked = false;
+    const seen = new Set();
+
+    const add = (text, who, extra) => {
+      const li = document.createElement("li");
+      li.className = [who === "visitor" ? "me" : "", extra || ""].join(" ").trim();
+      li.textContent = text;
+      log.append(li);
+      log.scrollTop = log.scrollHeight;
+      return li;
+    };
+
+    const poll = async () => {
+      try {
+        const res = await fetch(`${API}?id=${id}&after=${last}`);
+        const data = await res.json();
+        (data.messages || []).forEach((m) => {
+          last = Math.max(last, m.at);
+          const key = `${m.at}:${m.text}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          if (m.from === "jonas" || !log.querySelector(`li.me[data-text="${CSS.escape(m.text)}"]`)) {
+            add(m.text, m.from).dataset.text = m.text;
+          }
+          if (m.from === "jonas") state.textContent = "Jonas heeft geantwoord";
+        });
+      } catch (error) {
+        /* try again on the next round */
+      }
+    };
+
+    const send = async (text, li) => {
+      li.className = "me wait";
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id, text, topic }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error("not sent");
+        li.className = "me";
+        if (!asked) {
+          asked = true;
+          // Jonas may be away: ask, in the conversation, where he can reach you.
+          setTimeout(() => {
+            add("Bezorgd. Ik antwoord hier zodra ik kan. Moet je weg? Zet je nummer of mail erbij, dan kom ik bij je terug.", "jonas").dataset.local = "1";
+          }, 900);
+        }
+      } catch (error) {
+        li.className = "me fail";
+        li.textContent = `${text}\n\nNiet verzonden. Tik om het opnieuw te proberen.`;
+        li.onclick = () => {
+          li.onclick = null;
+          li.textContent = text;
+          send(text, li);
+        };
+      }
+    };
+
+    const submit = () => {
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      input.style.height = "";
+      const li = add(text, "visitor");
+      li.dataset.text = text;
+      send(text, li);
+    };
+
+    const open = (kind) => {
+      topic = kind;
+      if (!log.children.length) add(openers[kind] || openers.idee, "jonas").dataset.local = "1";
+      chat.showModal();
+      input.focus();
+      poll();
+      clearInterval(timer);
+      timer = setInterval(poll, 4000);
+    };
+
+    chat.addEventListener("close", () => clearInterval(timer));
+    chat.addEventListener("click", (event) => {
+      if (event.target === chat) chat.close();
+    });
+    chat.querySelector("[data-chat-close]").addEventListener("click", () => chat.close());
+    chat.querySelector("[data-chat-send]").addEventListener("click", submit);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        submit();
+      }
+    });
+    input.addEventListener("input", () => {
+      input.style.height = "";
+      input.style.height = `${input.scrollHeight}px`;
+    });
+
+    const check = id
+      ? fetch(`${API}?status`)
+          .then((res) => res.json())
+          .then((data) => (live = Boolean(data.ok)))
+          .catch(() => (live = false))
+      : Promise.resolve((live = false));
+
+    document.querySelectorAll("a[data-chat]").forEach((a) => {
+      a.addEventListener("click", (event) => {
+        if (live !== true) return; // the link's own target takes over
+        event.preventDefault();
+        open(a.dataset.chat);
+      });
+    });
+    void check;
   }
 
   /* ---------- Movement: pixels travelled become steps ---------- */
@@ -268,14 +414,22 @@
   /* ---------- Statements that fill in word by word ---------- */
 
   const fills = [...document.querySelectorAll("[data-fill]")].map((el) => {
-    const words = el.textContent.trim().split(/\s+/);
+    // A <br> in the markup is kept, so a statement can set its own line break.
+    const parts = [...el.childNodes];
     el.textContent = "";
-    const spans = words.map((word, i) => {
-      const span = document.createElement("span");
-      span.className = "w";
-      span.textContent = word;
-      el.append(span, i < words.length - 1 ? " " : "");
-      return span;
+    const spans = [];
+    parts.forEach((node) => {
+      if (node.nodeName === "BR") {
+        el.append(node);
+        return;
+      }
+      node.textContent.trim().split(/\s+/).filter(Boolean).forEach((word) => {
+        const span = document.createElement("span");
+        span.className = "w";
+        span.textContent = word;
+        el.append(span, " ");
+        spans.push(span);
+      });
     });
     return { el, spans, lit: -1 };
   });
