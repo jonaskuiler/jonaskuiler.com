@@ -198,7 +198,7 @@ ul {
 
 .hook .now {
   display: block;
-  font-size: clamp(3rem, 16.5vw, 9rem);
+  font-size: clamp(2.25rem, 11.4vw, 9rem);
   /* The headline gets heavier the harder you move. */
   font-weight: calc(640 + var(--energy) * 260);
   line-height: 0.86;
@@ -1005,7 +1005,7 @@ ul {
 
 @media (min-width: 40em) {
   .hook .now {
-    font-size: clamp(5rem, min(13vw, 16.5vh), 15rem);
+    font-size: clamp(5rem, min(10vw, 16.5vh), 15rem);
   }
 }
 
