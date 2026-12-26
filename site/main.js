@@ -191,6 +191,8 @@
       box,
       at,
       open() {
+        // The 3D scene has taken over this case.
+        if (box.dataset.live) return null;
         const r = canvas.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return null;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -726,7 +728,7 @@
       if (!bar || bar.found) return;
       bar.found = now || 0.001;
       found += 1;
-      foundEl.textContent = found;
+      if (!s.box.dataset.live) foundEl.textContent = found;
     };
 
     return {
@@ -1039,6 +1041,75 @@
     [hero, contact].forEach((el) => el && watch.observe(el));
   }
 
+  /* ---------- The cases in 3D ---------- */
+
+  // Each case becomes a scene you stand in. The scenes load when a case comes
+  // near and are let go again when it is far away, so a phone holds two or
+  // three at most. Without WebGL, or with reduced motion, the flat drawings stay.
+  const scenes = new Map();
+  const drawScenes = (() => {
+    const boxes = [...document.querySelectorAll("[data-demo]")];
+    const probe = document.createElement("canvas");
+    if (!boxes.length || calm.matches || !("IntersectionObserver" in window) || !probe.getContext("webgl2")) return () => {};
+    const ext = probe.getContext("webgl2").getExtension("WEBGL_lose_context");
+    if (ext) ext.loseContext();
+
+    const wanted = new Set();
+    const broken = new Set();
+    const text = (box, key) => {
+      const el = box.querySelector(`[data-${key}]`);
+      return (value) => el && (el.textContent = value);
+    };
+    let kit = null;
+    const mount = (box) => {
+      const name = box.dataset.demo;
+      if (!kit || scenes.has(name) || broken.has(name) || !wanted.has(box)) return;
+      try {
+        const scene = kit.mount(name, box.querySelector(".stage"), {
+          energy: () => energy,
+          steps: () => steps,
+          near: text(box, "near"),
+          say: text(box, "say"),
+          found: text(box, "found"),
+        });
+        scenes.set(name, { box, scene });
+        box.dataset.live = "3d";
+      } catch (error) {
+        broken.add(name);
+      }
+    };
+    const near = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          const name = target.dataset.demo;
+          if (isIntersecting) {
+            wanted.add(target);
+            if (!kit) kit = import("./viz.js").then((m) => ((kit = m), wanted.forEach(mount)), () => (kit = null));
+            else if (kit.mount) mount(target);
+          } else {
+            wanted.delete(target);
+            const live = scenes.get(name);
+            if (!live) return;
+            live.scene.dispose();
+            scenes.delete(name);
+            delete target.dataset.live;
+          }
+        });
+      },
+      { rootMargin: "70% 0px" },
+    );
+    boxes.forEach((box) => near.observe(box));
+
+    return (t, dt) => {
+      scenes.forEach(({ box, scene }) => {
+        const r = box.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        scene.frame(t, dt);
+        scene.render();
+      });
+    };
+  })();
+
   /* ---------- One loop ---------- */
 
   let phase = Math.random() * 40;
@@ -1062,6 +1133,7 @@
     woov(now / 1000);
     rit(now / 1000, dt);
     legacy.draw(now / 1000);
+    drawScenes(now / 1000, dt);
 
     if (!calm.matches) {
       const rounded = Math.round(energy * 50) / 50;
