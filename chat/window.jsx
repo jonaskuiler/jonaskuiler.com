@@ -18,10 +18,20 @@ import * as Dialog from "@radix-ui/react-dialog";
 
 const API = "/api/chat";
 const ASSISTANT_WAIT = 20000; // how long "sending" waits for the assistant
-const openers = {
-  idee: "Hoi! Wat wil je maken, en voor wie?",
-  dag: "Hoi! Vertel in een paar zinnen wat je wilt verkennen, dan plannen we de dag.",
-  maand: "Hoi! Om welke website of app gaat het, en wat moet er beter?",
+// What the window does depends on the button that opened it.
+//   opener   Jonas's first line
+//   about    a line under the header that says what this path is
+//   quick    answers to tap; a tap sends that text as an ordinary message
+// What the assistant does on each path is set in lib/chat.mjs.
+const paths = {
+  idee: { opener: "Hoi! Wat wil je maken, en voor wie?" },
+  dag: {
+    opener: "Hoi! Eén dag samen aan jouw idee. Waar wil je mee beginnen?",
+    about: "Eén dag verkennen · €1.000 excl. btw",
+    quick: ["Plan een dag", "Wat heb ik na die dag?", "Eerst een vraag"],
+  },
+  maand: { opener: "Hoi! Om welke website of app gaat het, en wat moet er beter?" },
+  samen: { opener: "Hoi! Vertel in drie zinnen wat je wilt bouwen, en wat je er zelf al in hebt gestoken." },
 };
 const AWAY =
   "Bezorgd. Ik antwoord hier zodra ik kan. Moet je weg? Zet je nummer of mail erbij, dan kom ik bij je terug.";
@@ -77,6 +87,7 @@ const createInbox = (id) => {
 };
 
 function Chat({ kind, opened, opener }) {
+  const path = paths[kind] || paths.idee;
   const id = useMemo(conversation, []);
   const inbox = useMemo(() => createInbox(id), [id]);
   const waiting = useRef([]); // answers that arrived while a send was running
@@ -156,7 +167,7 @@ function Chat({ kind, opened, opener }) {
       .then((history) => {
         if (history.some((m) => m.from === "jonas")) setAnswered(true);
         if (history.length) told.current = true;
-        setMessages(history.length ? history.map(toMessage) : [local(openers[kind] || openers.idee)]);
+        setMessages(history.length ? history.map(toMessage) : [local(path.opener)]);
       });
   }, []);
 
@@ -180,14 +191,20 @@ function Chat({ kind, opened, opener }) {
     end.current?.scrollIntoView({ block: "end" });
   }, [messages, status]);
 
+  const send = (text) => {
+    if (!text || busy) return;
+    if (error) clearError();
+    sendMessage({ text });
+  };
   const submit = (event) => {
     event.preventDefault();
     const text = draft.trim();
     if (!text || busy) return;
-    if (error) clearError();
     setDraft("");
-    sendMessage({ text });
+    send(text);
   };
+  // Answers to tap are an opening move: they go once the visitor has spoken.
+  const quick = path.quick && !messages.some((message) => message.role === "user") ? path.quick : null;
 
   const state = error
     ? "Je laatste bericht is niet verzonden"
@@ -223,6 +240,7 @@ function Chat({ kind, opened, opener }) {
               <span aria-hidden="true">×</span>
             </Dialog.Close>
           </header>
+          {path.about && <p className="about">{path.about}</p>}
 
           <ol className="log" role="log" aria-live="polite" aria-label="Berichten" tabIndex={0}>
             {messages.map((message, index) => {
@@ -256,6 +274,18 @@ function Chat({ kind, opened, opener }) {
             )}
             <li ref={end} className="end" aria-hidden="true" />
           </ol>
+
+          {quick && (
+            <ul className="quick" aria-label="Snelle antwoorden">
+              {quick.map((text) => (
+                <li key={text}>
+                  <button type="button" onClick={() => send(text)}>
+                    {text}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
 
           <form onSubmit={submit}>
             <label htmlFor="chat-input">Je bericht</label>

@@ -1337,6 +1337,40 @@ ul {
   background: none;
 }
 
+.chat .about {
+  margin: 0;
+  padding: 0.5rem var(--pad);
+  border-bottom: 1px solid var(--rule);
+  color: var(--gold);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.chat .quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 var(--pad) var(--pad);
+  list-style: none;
+}
+
+.chat .quick button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--amber);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.chat .quick button:hover {
+  background: var(--amber);
+  color: #07070c;
+}
+
 /* The field and the button are one row: same height, same top and bottom. */
 .chat form {
   display: grid;
