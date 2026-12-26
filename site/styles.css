@@ -838,18 +838,24 @@ ul {
   .who {
     display: grid;
     grid-template-columns: minmax(0, clamp(18rem, 28vw, 26rem)) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
     column-gap: clamp(2.5rem, 6vw, 6rem);
     align-items: start;
   }
 
   .who .portrait {
-    grid-row: 1 / span 2;
+    grid-row: 1 / -1;
+    grid-column: 1;
     width: 100%;
     margin-bottom: 0;
   }
 
+  .who h2 {
+    grid-area: 2 / 2;
+  }
+
   .who .big {
+    grid-area: 3 / 2;
     font-size: clamp(1.75rem, 3.4vw, 3.25rem);
   }
 }
