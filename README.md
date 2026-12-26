@@ -15,3 +15,15 @@ Open `site/index.html` in a browser, or run `npm start` for a local server.
 
 Publish the `site/` folder as it is. Hosts that expect a build step can run
 `npm run build`, which copies `site/` to `public/`.
+
+## Chat
+
+Every contact button opens a chat window. `netlify/functions/chat.mjs` passes a
+visitor's message to a Telegram bot and brings the reply back. It needs two
+environment variables in Netlify, and only runs on the live site:
+
+- `TELEGRAM_BOT_TOKEN`: the bot's token from @BotFather.
+- `TELEGRAM_CHAT_ID`: the id of your own chat with that bot.
+
+Without them the buttons keep their own links. Reply to a visitor by replying
+to their message in Telegram.
