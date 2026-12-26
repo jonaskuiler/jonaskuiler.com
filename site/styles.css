@@ -825,6 +825,35 @@ ul {
   opacity: 1;
 }
 
+/* Bio: a portrait beside the statement, with a thin amber line on top. */
+.portrait {
+  display: block;
+  width: min(70vw, 20rem);
+  height: auto;
+  margin-bottom: clamp(1.75rem, 5vw, 2.5rem);
+  border-top: 3px solid var(--amber);
+}
+
+@media (min-width: 56em) {
+  .who {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(18rem, 28vw, 26rem)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .who .portrait {
+    grid-row: 1 / span 2;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .who .big {
+    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  }
+}
+
 /* Contact: a second window onto the bands. */
 .contact {
   position: relative;
