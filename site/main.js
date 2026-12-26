@@ -65,7 +65,7 @@
 
     const add = (text, who, extra) => {
       const li = document.createElement("li");
-      li.className = [who === "visitor" ? "me" : "", extra || ""].join(" ").trim();
+      li.className = [who === "visitor" ? "me" : who === "assistent" ? "bot" : "", extra || ""].join(" ").trim();
       li.textContent = text;
       log.append(li);
       log.scrollTop = log.scrollHeight;
@@ -81,7 +81,7 @@
           const key = `${m.at}:${m.text}`;
           if (seen.has(key)) return;
           seen.add(key);
-          if (m.from === "jonas" || !log.querySelector(`li.me[data-text="${CSS.escape(m.text)}"]`)) {
+          if (m.from !== "visitor" || !log.querySelector(`li.me[data-text="${CSS.escape(m.text)}"]`)) {
             add(m.text, m.from).dataset.text = m.text;
           }
           if (m.from === "jonas") state.textContent = "Jonas heeft geantwoord";

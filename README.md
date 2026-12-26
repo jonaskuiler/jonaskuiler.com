@@ -27,3 +27,13 @@ environment variables in Netlify, and only runs on the live site:
 
 Without them the buttons keep their own links. Reply to a visitor by replying
 to their message in Telegram.
+
+A third, optional variable turns on an assistant in the same window:
+
+- `ANTHROPIC_API_KEY`: a key from the Claude Console.
+
+The assistant answers simple questions from the text of the page while you are
+away, under the label "AI-assistent". You get a copy of every answer in
+Telegram, and it stops answering in a conversation as soon as you reply there.
+It gives at most 12 answers per conversation and 200 per day. Set a spend limit
+on the key in the Console as well.
