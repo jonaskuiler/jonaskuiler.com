@@ -49,9 +49,18 @@ const secret = () => createHash("sha256").update(`hook:${env("TELEGRAM_BOT_TOKEN
 
 // The deploy context comes from the function's own context: the CONTEXT
 // variable only exists while Netlify builds, not when a function runs.
+const deployContext = (context) => context?.deploy?.context ?? globalThis.Netlify?.context?.deploy?.context;
+
 const live = (context) =>
-  Boolean(env("TELEGRAM_BOT_TOKEN") && env("TELEGRAM_CHAT_ID")) &&
-  (context?.deploy?.context ?? globalThis.Netlify?.context?.deploy?.context) === "production";
+  Boolean(env("TELEGRAM_BOT_TOKEN") && env("TELEGRAM_CHAT_ID")) && deployContext(context) === "production";
+
+// Why the chat is off, in words that give nothing away: which of the two
+// variables the function cannot see, or that this is not the live site.
+const offline = (context) => {
+  const missing = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"].filter((name) => !env(name));
+  if (missing.length) return { ok: false, reason: "missing", missing };
+  return { ok: false, reason: "context", context: String(deployContext(context)) };
+};
 
 // Points the bot at this site once. Only the live site does this, so a
 // preview build never takes the replies away from it.
@@ -169,7 +178,7 @@ const assist = async (store, id, origin) => {
 
 export default async (req, context) => {
   const url = new URL(req.url);
-  if (req.method === "GET" && url.searchParams.has("status") && !live(context)) return json({ ok: false });
+  if (req.method === "GET" && url.searchParams.has("status") && !live(context)) return json(offline(context));
   const store = getStore("chat");
 
   // Jonas's replies, pushed by Telegram.
@@ -202,7 +211,7 @@ export default async (req, context) => {
         return json({ ok: true, assistant: Boolean(env("ANTHROPIC_API_KEY")) });
       } catch (error) {
         console.error(error);
-        return json({ ok: false });
+        return json({ ok: false, reason: "telegram" });
       }
     }
     const id = url.searchParams.get("id") || "";
