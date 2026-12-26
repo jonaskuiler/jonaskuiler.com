@@ -266,7 +266,7 @@ ul {
 }
 
 /* The promise in the headline is lit by the bands. */
-.hook .line:nth-child(2) > span {
+.hook .line:last-child > span {
   background: linear-gradient(90deg, var(--amber), var(--gold) 45%, var(--cyan));
   -webkit-background-clip: text;
   background-clip: text;
@@ -951,7 +951,7 @@ ul {
     animation: rise 1.1s var(--ease) forwards;
   }
 
-  .js .hook .line:nth-child(2) > span {
+  .js .hook .line:last-child > span {
     animation-delay: 0.08s;
   }
 
@@ -1005,7 +1005,7 @@ ul {
 
 @media (min-width: 40em) {
   .hook .now {
-    font-size: clamp(5rem, min(13vw, 23vh), 15rem);
+    font-size: clamp(5rem, min(13vw, 16.5vh), 15rem);
   }
 }
 
