@@ -641,12 +641,18 @@ ul {
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
 }
 
+/* Three solid cards, each with its own colour: line on top, number and price. */
 .steps li {
-  padding: 1.5rem 0 2.25rem;
-  border-top: 3px solid var(--c, var(--amber));
-  box-shadow: 0 -1.2rem 2.6rem -1.4rem var(--c, var(--amber));
+  --c: var(--amber);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--c);
+  background: #0d0d15;
 }
 
 .steps li:nth-child(2) {
@@ -657,8 +663,9 @@ ul {
   --c: var(--cyan);
 }
 
-.steps li .price {
-  color: var(--c, var(--amber));
+.steps .num {
+  padding-top: 0;
+  color: var(--c);
 }
 
 .steps h3 {
@@ -676,12 +683,16 @@ ul {
 
 .steps .price {
   max-width: none;
-  margin: 1.25rem 0 1rem;
-  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  margin: 1.25rem 0 0.75rem;
+  color: var(--c);
+  font-size: clamp(2rem, 3.1vw, 3rem);
+  white-space: nowrap;
 }
 
 .steps li > p:last-child {
   max-width: 26rem;
+  margin-top: auto;
+  color: var(--dim);
 }
 
 .after {
@@ -1031,7 +1042,7 @@ ul {
 
   .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 3vw, 3rem);
+    gap: clamp(1rem, 1.6vw, 1.5rem);
   }
 
   .cols {
