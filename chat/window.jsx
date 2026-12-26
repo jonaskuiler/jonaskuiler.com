@@ -30,6 +30,10 @@ const paths = {
     about: "Eén dag verkennen · €1.000 excl. btw",
     quick: ["Plan een dag", "Wat heb ik na die dag?", "Eerst een vraag"],
   },
+  site: {
+    opener: "Hoi! Voor wie of wat is de website, en wat heb je al aan tekst en foto’s?",
+    about: "Website in een dag · €400 tot €1.000",
+  },
   maand: { opener: "Hoi! Om welke website of app gaat het, en wat moet er beter?" },
   samen: { opener: "Hoi! Vertel in drie zinnen wat je wilt bouwen, en wat je er zelf al in hebt gestoken." },
 };
@@ -314,7 +318,7 @@ function Chat({ kind, opened, opener }) {
 let root;
 let opened = 0;
 
-// kind is the button that was used (idee, dag or maand). It sets the opening
+// kind is the button that was used (idee, dag, site, maand or samen). It sets the opening
 // line and travels with every message, so each path can get its own behaviour.
 export const open = (kind, opener) => {
   if (!root) {
