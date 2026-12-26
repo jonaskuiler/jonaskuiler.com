@@ -20,6 +20,7 @@
     const texts = {
       idee: "Hoi Jonas, ik heb een idee." + fields,
       dag: "Hoi Jonas, ik wil beginnen met één dag verkennen." + fields,
+      site: "Hoi Jonas, ik wil mijn website in een dag.\n\nVoor wie of wat de website is:\nWat erop moet:\nWat ik al heb aan tekst en foto’s:",
       maand: "Hoi Jonas, ik wil mijn website of app elke maand beter maken.\n\nWat het is:\nWie het bouwde:\nWat er beter moet:",
     };
     document.querySelectorAll("a[data-chat]").forEach((a) => {
