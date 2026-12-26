@@ -29,8 +29,12 @@ variables in Vercel, and only runs on the production deployment:
 - `TELEGRAM_CHAT_ID`: the id of your own chat with that bot.
 
 Without them the buttons keep their own links, and `/api/chat?status` names
-which one is missing. Reply to a visitor by replying to their message in
-Telegram.
+which one is missing.
+
+Each visitor gets a topic of their own in Telegram once topics are allowed:
+switch on Threaded Mode for the bot in @BotFather (bot settings). You then
+answer a visitor by typing in their topic. While topics are off, messages
+arrive in the main chat and you answer with "reply" on the visitor's message.
 
 A third, optional variable turns on an assistant in the same window:
 
