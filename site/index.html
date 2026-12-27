@@ -24,6 +24,10 @@
       // Motion is only switched on when scripts run, so the page reads fine without them.
       document.documentElement.classList.add("js");
     </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <canvas class="fx" aria-hidden="true"></canvas>
