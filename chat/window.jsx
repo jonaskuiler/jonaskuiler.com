@@ -235,7 +235,7 @@ function Chat({ kind, opened, opener }) {
           }}
         >
           <header>
-            <img src="jonas-480.jpg" alt="" width="40" height="40" />
+            <img src="/jonas-480.jpg" alt="" width="40" height="40" />
             <div>
               <Dialog.Title>Jonas</Dialog.Title>
               <Dialog.Description>{state}</Dialog.Description>
