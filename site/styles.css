@@ -1148,32 +1148,6 @@ ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Reading text moves in from the left edge: it starts where the middle of
-     three cards starts, so running copy sits in the middle of the screen. */
-  .way .after,
-  .why .lead {
-    margin-left: calc((100% + clamp(1rem, 1.6vw, 1.5rem)) / 3);
-  }
-
-  .say:not(.who) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(1rem, 1.6vw, 1.5rem);
-  }
-
-  .say:not(.who) > * {
-    grid-column: 2 / -1;
-  }
-
-  .say:not(.who) > h2:not(.big) {
-    grid-column: 1;
-    padding-top: 0.6rem;
-  }
-
-  .say.why > * {
-    grid-column: 1 / -1;
-  }
-
   .offers {
     padding: 0 var(--gutter);
   }
