@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="nl" data-whatsapp="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Soprano, een walkietalkie voor thuis · Jonas Kuiler</title>
+    <meta
+      name="description"
+      content="Een walkietalkie voor thuis: houd het gezicht vast, praat, en iedereen in huis hoort je live. Werkend prototype voor iPhone en Android, in drie dagen van idee tot eerste gesprek."
+    />
+    <meta name="theme-color" content="#07070c" />
+    <link rel="canonical" href="https://www.jonaskuiler.com/case-studies/soprano/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.jonaskuiler.com/case-studies/soprano/" />
+    <meta property="og:title" content="Soprano, een walkietalkie voor thuis · Jonas Kuiler" />
+    <meta
+      property="og:description"
+      content="Een walkietalkie voor thuis: houd het gezicht vast, praat, en iedereen in huis hoort je live. Werkend prototype voor iPhone en Android, in drie dagen van idee tot eerste gesprek."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <a class="skip" href="#verloop">Naar de case</a>
+
+    <header class="top">
+      <a class="name" href="/"><img src="/logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
+      <a data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="hook">
+          <span class="now">
+            <span class="line"><span>Niet roepen</span></span>
+            <span class="line"><span>door het huis.</span></span>
+          </span>
+          <span class="then">Houd het gezicht vast, praat, en iedereen thuis hoort je.</span>
+        </h1>
+        <p class="lead">
+          Soprano is een walkietalkie voor thuis. Voor als iemand boven zit, in de keuken staat of
+          in de tuin is en je kort iets wilt zeggen. Ook voor kinderen zonder eigen telefoon.
+        </p>
+        <p class="cta">
+          <span class="note">Eigen project · december 2026 · Werkend prototype, nog niet in de App Store.</span>
+        </p>
+      </section>
+
+      <div class="ground">
+        <section class="way" id="verloop" aria-labelledby="flow">
+          <h2 class="title" id="flow" data-reveal>Zo werkt het</h2>
+          <p class="intro">Eén gezicht op het scherm. Meer is er niet.</p>
+          <ol class="steps">
+            <li data-reveal>
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Houd het gezicht vast</h3>
+              <p class="meta">Mond open: jij praat</p>
+              <p>
+                De microfoon staat alleen aan zolang je vasthoudt. Laat je los, dan is hij uit.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Iedereen thuis hoort je</h3>
+              <p class="meta">Live, op elk apparaat in huis</p>
+              <p>
+                Op telefoons en op vaste stations: een oude telefoon of tablet aan de lader. Elke
+                keer dat je drukt, bereik je iedereen.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">3</span>
+              <h3>Laat los, de ander antwoordt</h3>
+              <p class="meta">Eén spreker tegelijk</p>
+              <p>
+                Praat iemand anders, dan draagt het gezicht een koptelefoon. Daarna is het weer
+                jouw beurt.
+              </p>
+            </li>
+          </ol>
+          <p class="after">
+            Het gezicht laat zien wat er gebeurt: het lacht als het klaar is, de mond gaat open
+            als jij praat, het draagt een koptelefoon als een ander praat en het slaapt als je
+            niet thuis bent. Je hoeft er niet voor te kunnen lezen.
+          </p>
+        </section>
+
+        <!-- Beeld: hier komt het ontwerpbeeld van de vier standen van het gezicht, zodra dat er is. -->
+
+        <section class="way kit" aria-labelledby="kit">
+          <h2 class="title" id="kit" data-reveal>Wat erin zit</h2>
+          <div class="cols">
+            <dl class="specs" data-reveal>
+              <dt>Vaste regels</dt>
+              <dd>Buiten de wifi van thuis is de app stil</dd>
+              <dd>De microfoon staat alleen aan zolang je vasthoudt</dd>
+              <dd>Geen chat, geen terugluisteren, geen geschiedenis, geen contacten</dd>
+              <dd>Geen accounts</dd>
+            </dl>
+            <dl class="specs" data-reveal>
+              <dt>Techniek</dt>
+              <dd>iPhone-app in SwiftUI</dd>
+              <dd>Android-app in Kotlin met Jetpack Compose</dd>
+              <dd>Spraak via LiveKit, open source, op een Mac thuis</dd>
+              <dd>Geen eigen server op internet</dd>
+              <dd>LiveKit zit achter een kleine tussenlaag en is te vervangen</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="way" aria-labelledby="snags">
+          <h2 class="title" id="snags" data-reveal>Waar het schuurde</h2>
+          <p class="intro">Vier keuzes die het product bepalen.</p>
+          <ul class="snags">
+            <li data-reveal>
+              <h3>Echo in dezelfde kamer</h3>
+              <p>
+                Twee iPhones in één kamer gaven duidelijk echo. Gewone echo-onderdrukking helpt
+                niet, want de telefoon die praat speelt zelf niets af. Nu herkent de luisterende
+                iPhone de echo in de stem die binnenkomt en houdt hij zich stil tot je loslaat.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Weg is stil</h3>
+              <p>
+                Een pushmelding bereikt een telefoon overal. Daarom zijn er geen pushmeldingen. De
+                app verlaat het kanaal zodra de wifi van thuis wegvalt.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Privacy boven snelheid</h3>
+              <p>
+                De microfoon vooraf opwarmen is sneller. Maar dan staat hij aan terwijl je niet
+                vasthoudt. Niet gedaan.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Een gezicht in plaats van een knop</h3>
+              <p>
+                Uit drie ontwerpen koos ik het gezicht. Kleine kinderen snappen het zonder te
+                lezen. Het nadeel: tieners vinden het misschien kinderachtig.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="say" aria-labelledby="who-did">
+          <h2 id="who-did" data-reveal>Wie deed wat</h2>
+          <p class="big" data-fill>
+            Het idee en de regels zijn van mij. Claude schreef de code van beide apps en zette de
+            server op.
+          </p>
+          <p class="lead">
+            Ik bepaalde voor wie het is, dat het alleen thuis werkt en dat het native moest voor
+            iPhone en Android. Claude maakte drie ontwerprichtingen, stelde LiveKit en het om de
+            beurt praten voor en bouwde de oplossing voor de echo. Ik koos het gezicht en testte
+            op echte telefoons.
+          </p>
+        </section>
+
+        <section class="way" aria-labelledby="result">
+          <h2 class="title" id="result" data-reveal>Resultaat</h2>
+          <ul class="figures">
+            <li data-reveal><b>3</b><span>dagen van eerste schets tot het eerste gesprek tussen twee iPhones</span></li>
+            <li data-reveal><b>0,7</b><span>seconde tot de microfoon start, op een iPhone 16 Pro</span></li>
+            <li data-reveal><b>54</b><span>van de 54 nagebootste echo’s herkend, in een test op een Mac</span></li>
+          </ul>
+          <p class="after">
+            Op de avond van 27 december praatten twee iPhones met elkaar. Het werkte, met de echo
+            als klacht. De versie met de oplossing daarvoor ging dezelfde avond naar de testers.
+          </p>
+          <p class="after">
+            Het is een prototype in ontwikkeling. De echoherkenning is getest met nagebootste
+            echo’s en moet zich nog bewijzen op echte telefoons. De Android-app draait in een
+            simulator. Wat nog komt: een week testen in huis, en daarna bij andere gezinnen.
+          </p>
+        </section>
+      </div>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="mail" id="contact-title">Wat wil jij laten bouwen?</h2>
+        <p class="next">
+          Heb je een idee voor een app die in het echte leven moet werken? Beschrijf het in drie
+          zinnen. Ik reageer binnen één werkdag.
+        </p>
+        <p class="cta">
+          <a class="btn" data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+          <a class="alt" href="/">Terug naar al mijn werk</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="legal" id="legal"></footer>
+
+    <script>
+      // Company details are added in the browser, as on the homepage,
+      // so they stay out of the page source.
+      document.getElementById("legal").textContent =
+        "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
+        "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
+    </script>
+
+    <button type="button" class="chat-resume" data-chat-resume hidden>
+      <img src="/jonas-480.jpg" alt="" width="32" height="32" />
+      <span><span data-chat-new aria-live="polite"></span>Je gesprek met Jonas</span>
+    </button>
+
+    <script src="/main.js" defer></script>
+  </body>
+</html>
