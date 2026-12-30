@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="nl" data-whatsapp="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upper Bound, een krachtcoach die niets verzint · Jonas Kuiler</title>
+    <meta
+      name="description"
+      content="Upper Bound is een krachtcoach voor iPhone waar je mee praat. Code rekent elk gewicht uit je eigen sets, het taalmodel legt het uit. Mijn eigen product, in publieke bèta."
+    />
+    <meta name="theme-color" content="#07070c" />
+    <link rel="canonical" href="https://www.jonaskuiler.com/case-studies/upper-bound/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.jonaskuiler.com/case-studies/upper-bound/" />
+    <meta property="og:title" content="Upper Bound, een krachtcoach die niets verzint · Jonas Kuiler" />
+    <meta
+      property="og:description"
+      content="Upper Bound is een krachtcoach voor iPhone waar je mee praat. Code rekent elk gewicht uit je eigen sets, het taalmodel legt het uit. Mijn eigen product, in publieke bèta."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <a class="skip" href="#verloop">Naar de case</a>
+
+    <header class="top">
+      <a class="name" href="/"><img src="/logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
+      <a data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="hook">
+          <span class="now">
+            <span class="line"><span>De coach</span></span>
+            <span class="line"><span>verzint niets.</span></span>
+          </span>
+          <span class="then">Code rekent elk gewicht uit. Het taalmodel legt het uit.</span>
+        </h1>
+        <p class="lead">
+          Upper Bound is een krachtcoach voor iPhone waar je mee praat. Hij kent de sets die je
+          logde en zegt wat er vandaag op de stang gaat. Het is mijn eigen product.
+        </p>
+        <p class="cta">
+          <span class="note">Case · 2026 · Eigen product · Publieke bèta op TestFlight.</span>
+        </p>
+      </section>
+
+      <div class="ground">
+        <section class="way" id="verloop" aria-labelledby="flow">
+          <h2 class="title" id="flow" data-reveal>Zo werkt een antwoord</h2>
+          <p class="intro">Een taalmodel praat goed en rekent slecht. Dus rekent het hier niet.</p>
+          <ol class="steps">
+            <li data-reveal>
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Je stuurt een bericht</h3>
+              <p class="meta">“Mijn benen voelen zwaar vandaag.”</p>
+              <p>
+                Het bericht gaat naar de server. Een eerste aanroep van het model bepaalt alleen
+                wat voor vraag het is.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Code rekent</h3>
+              <p class="meta">Uit je eigen sets</p>
+              <p>
+                Vaste rekenregels bepalen het gewicht, uit wat je tilde en hoe zwaar het voelde.
+                Dezelfde squat, minder op de stang.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">3</span>
+              <h3>De coach legt het uit</h3>
+              <p class="meta">En code controleert</p>
+              <p>
+                Het model schrijft het antwoord in de stem van je coach. Het wordt tegengehouden
+                tot elk getal terug te vinden is in je data of in het gesprek.
+              </p>
+            </li>
+          </ol>
+          <p class="after">
+            Een algemene AI-assistent kent je sets niet. Een tracker kent ze wel, maar zegt niet
+            wat je nu moet doen. Upper Bound doet allebei, voor lifters met een paar jaar
+            ervaring.
+          </p>
+        </section>
+
+        <!-- Beeld: hier komen schermafbeeldingen van het gesprek en het workoutscherm, zodra die er zijn. -->
+
+        <section class="way kit" aria-labelledby="kit">
+          <h2 class="title" id="kit" data-reveal>Wat erin zit</h2>
+          <div class="cols">
+            <dl class="specs" data-reveal>
+              <dt>In de app</dt>
+              <dd>Eén doorlopend gesprek met een coach die je zelf een naam geeft</dd>
+              <dd>Wat de coach maakt, zoals een plan of een grafiek, verschijnt als kaart en opent schermvullend</dd>
+              <dd>Een vast programma dat je eerst goedkeurt, of een losse workout voor de hotelgym</dd>
+              <dd>Workoutscherm met de volgende set, het gewicht en de rusttimer. Loggen met één tik</dd>
+              <dd>Rusttimer en volgende set op je vergrendelscherm</dd>
+              <dd>Een pagina waar je ziet en verwijdert wat de coach over je onthoudt</dd>
+              <dd>Nederlands en Engels</dd>
+            </dl>
+            <dl class="specs" data-reveal>
+              <dt>Eronder</dt>
+              <dd>SwiftUI, met de rekenregels in losse Swift-packages</dd>
+              <dd>TypeScript-functies op Vercel</dd>
+              <dd>Claude Haiku 5.5 via de Vercel AI SDK</dd>
+              <dd>Langfuse voor versies van prompts en evaluaties</dd>
+              <dt>Toon</dt>
+              <dd>Een warme trainingspartner. Geen streaks, geen schuldgevoel, geen gezeur</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="way" aria-labelledby="snags">
+          <h2 class="title" id="snags" data-reveal>De lastige keuzes</h2>
+          <p class="intro">Vijf keer moest het anders dan ik eerst dacht.</p>
+          <ul class="snags">
+            <li data-reveal>
+              <h3>Van tracker terug naar coach</h3>
+              <p>
+                Drie weken bouwen aan tabbladen leverde een gewone workout-tracker op. Ik gooide
+                de tabs eruit en koos voor één gesprek dat dingen voor je maakt.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Model op de telefoon of op de server</h3>
+              <p>
+                Op de telefoon duurde een antwoord 14 tot 22 seconden. Via de server 2,4
+                seconden, en dat model haalde 405 van de 444 checks. Het werd de server.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Geen verzonnen gewichten</h3>
+              <p>
+                Een taalmodel noemt met gemak een getal dat nergens op slaat. Daarom rekent code,
+                en controleert code elk getal in het antwoord.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Een coach testbaar maken</h3>
+              <p>
+                Een wijziging in een prompt gaat eerst naar een testversie en wordt daar
+                beoordeeld. Pas daarna gaat hij naar gebruikers.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Het workoutscherm</h3>
+              <p>
+                Na drie rondes schetsen kwam er een vast paneel onderin. De onderkant van het
+                scherm blijft zo in elke toestand gelijk, ook met één hand.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="say" aria-labelledby="who-did">
+          <h2 id="who-did" data-reveal>Wie deed wat</h2>
+          <p class="big" data-fill>
+            Ik bedenk het product, kies het ontwerp en keur de rekenregels goed. Claude bouwt,
+            test in de simulator en levert elke wijziging aan met bewijs.
+          </p>
+          <p class="lead">
+            Een tweede Claude kijkt elke wijziging na. Ik beoordeel het bewijs en beslis. Bij 338
+            van de 542 commits staat Claude als co-auteur. En ik ben zelf de eerste gebruiker: ik
+            train ermee.
+          </p>
+        </section>
+
+        <section class="way" aria-labelledby="result">
+          <h2 class="title" id="result" data-reveal>Resultaat</h2>
+          <ul class="figures">
+            <li data-reveal><b>3</b><span>maanden van de eerste commit tot de publieke bèta</span></li>
+            <li data-reveal><b>2,4</b><span>seconden per antwoord via de server</span></li>
+            <li data-reveal><b>542</b><span>commits sinds 2 september 2026</span></li>
+          </ul>
+          <p class="after">
+            Sinds 5 december 2026 staat Upper Bound als publieke bèta op TestFlight, goedgekeurd
+            door Apple. In de App Store staat hij nog niet.
+          </p>
+          <p class="after">
+            Faalt er bij een nieuwe versie een testgesprek dat eerst goed ging, dan gaat die
+            versie niet live. Cijfers over gebruik heb ik nog niet, dus die noem ik niet.
+          </p>
+          <!-- Testcijfers: alleen deze alinea weghalen als ze niet op de pagina mogen. -->
+          <p class="after">
+            Na elke wijziging draaien 241 testgesprekken ’s nachts drie keer tegen het echte
+            model. Op 30 december slaagden er 238 alle drie de keren.
+          </p>
+          <p class="after">
+            Bekijk <a href="https://upperbound.app/nl">upperbound.app</a> of
+            <a href="https://testflight.apple.com/join/zf31C6uX">doe mee aan de bèta</a> op je
+            iPhone.
+          </p>
+        </section>
+      </div>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="mail" id="contact-title">Wat moet jouw AI goed doen?</h2>
+        <p class="next">
+          Heb je een idee voor een app waarin AI niet mag gokken? Beschrijf het in drie zinnen.
+          Ik reageer binnen één werkdag.
+        </p>
+        <p class="cta">
+          <a class="btn" data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+          <a class="alt" href="/">Terug naar al mijn werk</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="legal" id="legal"></footer>
+
+    <script>
+      // Company details are added in the browser, as on the homepage,
+      // so they stay out of the page source.
+      document.getElementById("legal").textContent =
+        "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
+        "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
+    </script>
+
+    <button type="button" class="chat-resume" data-chat-resume hidden>
+      <img src="/jonas-480.jpg" alt="" width="32" height="32" />
+      <span><span data-chat-new aria-live="polite"></span>Je gesprek met Jonas</span>
+    </button>
+
+    <script src="/main.js" defer></script>
+  </body>
+</html>
