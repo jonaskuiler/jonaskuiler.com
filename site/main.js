@@ -30,6 +30,34 @@
     });
   }
 
+  /* ---------- Header and bottom bar ---------- */
+  // Wide screens keep the header in view; it gets a dark plate once you scroll.
+  // Phones get the header's button back as a bar along the bottom, from the end
+  // of the hero until the contact section, which has a button of its own.
+
+  {
+    const end = document.querySelector(".contact");
+    let queued = false;
+    const place = () => {
+      queued = false;
+      const h = window.innerHeight;
+      root.classList.toggle("scrolled", window.scrollY > 24);
+      root.classList.toggle(
+        "bar",
+        window.scrollY > h * 0.6 && !(end && end.getBoundingClientRect().top < h * 0.75),
+      );
+    };
+    const ask = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(place);
+      }
+    };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    place();
+  }
+
   /* ---------- Chat: every contact button opens a window to Jonas ---------- */
   // The window only takes over when the relay answers that it is live.
   // Until then a button keeps its own link, so nothing is sent into nothing.
