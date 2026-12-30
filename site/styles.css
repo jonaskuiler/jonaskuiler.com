@@ -1637,3 +1637,49 @@ ul {
     gap: clamp(1rem, 1.6vw, 1.5rem);
   }
 }
+
+/* Case index (/case-studies/): a short opening, then each case as one link. */
+.hero.brief {
+  min-height: 0;
+  padding-top: clamp(9rem, 26vh, 16rem);
+}
+
+.index .cases {
+  border-bottom: 1px solid var(--rule);
+}
+
+.index .case h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole row is the link. */
+.index .case h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.index .case h3 a:focus-visible {
+  outline: none;
+}
+
+.index .case:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.index .what {
+  margin-top: 0;
+  color: var(--dim);
+}
+
+.go {
+  margin-top: 1.25rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.go::after {
+  content: " \2192";
+}
