@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nl" data-whatsapp="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testrig voor een e-bike · Jonas Kuiler</title>
+    <meta
+      name="description"
+      content="Een testopstelling die de vier stuurknoppen van een e-bike indrukt en het display filmt, bediend door Claude. In vijf dagen van opmeten tot werkende bediening."
+    />
+    <meta name="theme-color" content="#07070c" />
+    <link rel="canonical" href="https://www.jonaskuiler.com/case-studies/e-bike-testrig/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.jonaskuiler.com/case-studies/e-bike-testrig/" />
+    <meta property="og:title" content="Testrig voor een e-bike · Jonas Kuiler" />
+    <meta
+      property="og:description"
+      content="Een testopstelling die de vier stuurknoppen van een e-bike indrukt en het display filmt, bediend door Claude. In vijf dagen van opmeten tot werkende bediening."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <a class="skip" href="#verloop">Naar de case</a>
+
+    <header class="top">
+      <a class="name" href="/"><img src="/logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
+      <a data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="hook">
+          <span class="now">
+            <span class="line"><span>De fiets</span></span>
+            <span class="line"><span>test zichzelf.</span></span>
+          </span>
+          <span class="then">Vier servo’s op het stuur, een camera boven het display.</span>
+        </h1>
+        <p class="lead">
+          Een testopstelling voor een e-bike. Hij drukt de vier stuurknoppen in en filmt wat het
+          display doet, zonder dat er iets aan de fiets verandert. Claude bedient hem.
+        </p>
+        <p class="cta">
+          <span class="note">Case · 2026 · In vijf dagen van opmeten tot werkende bediening.</span>
+        </p>
+      </section>
+
+      <div class="ground">
+        <section class="way" id="verloop" aria-labelledby="flow">
+          <h2 class="title" id="flow" data-reveal>Zo werkt het</h2>
+          <p class="intro">Tests die je steeds opnieuw kunt draaien, met beeld als bewijs.</p>
+          <ol class="steps">
+            <li data-reveal>
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Je zegt wat je wilt</h3>
+              <p class="meta">“Zet de fiets aan.”</p>
+              <p>
+                Claude praat met een server op een Raspberry Pi bij de fiets en neemt de rig in
+                gebruik. Er kan één bediener tegelijk aan.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Een servo drukt</h3>
+              <p class="meta">Vier knoppen, vier servo’s</p>
+              <p>
+                Twee geprinte klemmen op het stuur, elk met twee servo’s. Een geleide stift drukt
+                de knop in.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">3</span>
+              <h3>De camera kijkt mee</h3>
+              <p class="meta">Foto voor en na</p>
+              <p>
+                Een camera in een geprinte kap boven het display legt vast wat er verandert.
+                Claude controleert het resultaat op de foto.
+              </p>
+            </li>
+          </ol>
+          <p class="after">
+            De opdracht: knop drukken, kijken of het scherm verandert, en van elke test video en
+            log bewaren.
+          </p>
+        </section>
+
+        <!-- Beeld: hier komt de foto van de klemmen op het stuur, zodra die er is. -->
+
+        <section class="way kit" aria-labelledby="kit">
+          <h2 class="title" id="kit" data-reveal>Wat erin zit</h2>
+          <div class="cols">
+            <dl class="specs" data-reveal>
+              <dt>Op de fiets</dt>
+              <dd>Twee 3D-geprinte stuurklemmen met elk twee MG90S-servo’s en geleide stiften</dd>
+              <dd>USB-camera in een geprinte kap boven het display</dd>
+              <dt>Ernaast</dt>
+              <dd>Raspberry Pi 3B+ met een PCA9685-servobordje</dd>
+              <dd>Eigen 5V-voeding voor de servo’s</dd>
+            </dl>
+            <dl class="specs" data-reveal>
+              <dt>Software</dt>
+              <dd>MCP-server in Python op de Pi, te bedienen vanuit Claude Code</dd>
+              <dd>Scenario’s in YAML, zelftest en kalibratie</dd>
+              <dd>Simulatiemodus, voor als de fiets er niet is</dd>
+              <dd>Lokale webpagina met live beeld</dd>
+              <dd>Toegang per persoon. De server stuurt bij het verbinden zijn eigen handleiding mee</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="way" aria-labelledby="snags">
+          <h2 class="title" id="snags" data-reveal>Waar het schuurde</h2>
+          <p class="intro">Hardware klopt nooit in één keer. Dit kwam ik tegen.</p>
+          <ul class="snags">
+            <li data-reveal>
+              <h3>14,2 mm tussen de knoppen</h3>
+              <p>Te krap voor twee servo’s naast elkaar. Ze zitten nu tegenover elkaar.</p>
+            </li>
+            <li data-reveal>
+              <h3>Te weinig slag</h3>
+              <p>
+                De eerste stiften botsten met de servo-armpjes. Na een nieuw ontwerp ging de slag
+                van ongeveer 1,5 naar 3,2 mm.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>De remhendel zat in de weg</h3>
+              <p>De klem raakte de beugel van de hendel. De onderste helft is ingekort.</p>
+            </li>
+            <li data-reveal>
+              <h3>Anders gemonteerd dan getekend</h3>
+              <p>Niet opnieuw geprint. Armpjes ingekort, software aangepast.</p>
+            </li>
+            <li data-reveal>
+              <h3>Glas vlak met de rand</h3>
+              <p>
+                Er was geen uitsparing om de camerakap in te zetten. De kap klemt daarom om het
+                hele display heen.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Overbelicht en gedraaid beeld</h3>
+              <p>Focus en belichting van de camera liggen nu vast.</p>
+            </li>
+            <li data-reveal>
+              <h3>De bel deed niets</h3>
+              <p>Eerst gebeurde er niets. Een korte tik van 0,15 seconde werkte wel.</p>
+            </li>
+            <li data-reveal>
+              <h3>Servo’s, geen solenoïdes</h3>
+              <p>
+                Bij een servo stel je de slag in en hij wordt niet warm. En er loopt geen kabel
+                van een laptop naar de fiets.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="say" aria-labelledby="who-did">
+          <h2 id="who-did" data-reveal>Wie deed wat</h2>
+          <p class="big" data-fill>
+            Ik mat de fiets op, printte de onderdelen en bouwde de rig. Claude tekende het
+            3D-ontwerp in Python en schreef de software.
+          </p>
+          <p class="lead">
+            De eisen en de keuzes waren van mij, net als het monteren. Kalibreren deden we samen,
+            aan de fiets. Zo werk ik in 2026: AI doet het maakwerk, ik zorg dat het in de echte
+            wereld klopt.
+          </p>
+        </section>
+
+        <section class="way" aria-labelledby="result">
+          <h2 class="title" id="result" data-reveal>Resultaat</h2>
+          <ul class="figures">
+            <li data-reveal><b>5</b><span>dagen van opmeten tot werkende bediening</span></li>
+            <li data-reveal><b>4</b><span>stuurknoppen, bediend zonder ingreep aan de fiets</span></li>
+            <li data-reveal><b>22</b><span>geautomatiseerde softwaretests, allemaal geslaagd</span></li>
+          </ul>
+          <p class="after">
+            Op dag vijf zette de rig een echte testfiets aan en uit, met de camera als controle.
+            De ondersteuning ging van stand 4 naar stand 2, met een foto van voor en na. En de bel
+            ging.
+          </p>
+          <p class="after">
+            Het is een werkend prototype op één testfiets. Schermen die alleen tijdens het rijden
+            verschijnen vielen buiten de opdracht.
+          </p>
+        </section>
+      </div>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="mail" id="contact-title">Wat wil jij laten testen?</h2>
+        <p class="next">
+          Heb je hardware, een app of iets ertussenin dat in het echt moet werken? Beschrijf het
+          in drie zinnen. Ik reageer binnen één werkdag.
+        </p>
+        <p class="cta">
+          <a class="btn" data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+          <a class="alt" href="/">Terug naar al mijn werk</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="legal" id="legal"></footer>
+
+    <script>
+      // Company details are added in the browser, as on the homepage,
+      // so they stay out of the page source.
+      document.getElementById("legal").textContent =
+        "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
+        "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
+    </script>
+
+    <button type="button" class="chat-resume" data-chat-resume hidden>
+      <img src="/jonas-480.jpg" alt="" width="32" height="32" />
+      <span><span data-chat-new aria-live="polite"></span>Je gesprek met Jonas</span>
+    </button>
+
+    <script src="/main.js" defer></script>
+  </body>
+</html>
