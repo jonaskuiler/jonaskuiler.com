@@ -10,6 +10,54 @@
   const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 
 
+  /* ---------- Footer: the same on every page ---------- */
+  // Built here, so the company details stay out of the page source and
+  // there is one place to change them.
+
+  const legal = document.querySelector(".legal");
+  if (legal) {
+    const mail = ["mail", "jonaskuiler.com"].join("@");
+    legal.innerHTML = `
+      <div class="foot">
+        <div class="foot-id">
+          <a class="name" href="/"><img src="/logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
+          <p>Apps en AI voor de echte wereld. Van idee tot live.</p>
+        </div>
+        <nav aria-label="Onderaan">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/#werk">Werk</a></li>
+            <li><a href="/case-studies/">Cases</a></li>
+            <li><a href="/website-in-een-dag/">Website in een dag</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a data-chat="idee" href="mailto:${mail}?subject=Mijn%20idee">Beschrijf je idee</a></li>
+            <li><a href="mailto:${mail}">${mail}</a></li>
+            <li>Reactie binnen één werkdag</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bedrijf</h2>
+          <address>
+            Jonas Kuiler Software Development<br />
+            Zandvoortweg 132A<br />
+            3741 BJ Baarn
+          </address>
+          <dl>
+            <div><dt>KvK</dt><dd>83410260</dd></div>
+            <div><dt>Btw</dt><dd>NL003817175B85</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="foot-end">
+        <span>© ${new Date().getFullYear()} Jonas Kuiler</span>
+        <a href="#">Naar boven</a>
+      </p>`;
+  }
+
   /* ---------- WhatsApp: one place for the number ---------- */
   // Put the number on <html data-whatsapp="316…"> (country code, digits only).
   // While it is empty the buttons keep opening a mail.
