@@ -35,7 +35,6 @@
           <h2>Contact</h2>
           <ul>
             <li><a data-chat="idee" href="mailto:${mail}?subject=Mijn%20idee">Beschrijf je idee</a></li>
-            <li><a href="mailto:${mail}">${mail}</a></li>
             <li>Reactie binnen één werkdag</li>
           </ul>
         </div>
@@ -49,6 +48,7 @@
           <dl>
             <div><dt>KvK</dt><dd>83410260</dd></div>
             <div><dt>Btw</dt><dd>NL003817175B85</dd></div>
+            <div><dt>Mail</dt><dd>${mail}</dd></div>
           </dl>
         </div>
       </div>
