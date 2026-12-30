@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nl" data-whatsapp="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrueSize, een app die je helpt meten · Jonas Kuiler</title>
+    <meta
+      name="description"
+      content="Een iPhone-app in ontwikkeling die je scan en je schuifmaat tegen elkaar controleert, zodat wat je daarna maakt ook past."
+    />
+    <meta name="theme-color" content="#07070c" />
+    <link rel="canonical" href="https://www.jonaskuiler.com/case-studies/truesize/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.jonaskuiler.com/case-studies/truesize/" />
+    <meta property="og:title" content="TrueSize, een app die je helpt meten · Jonas Kuiler" />
+    <meta
+      property="og:description"
+      content="Een iPhone-app in ontwikkeling die je scan en je schuifmaat tegen elkaar controleert, zodat wat je daarna maakt ook past."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <a class="skip" href="#verloop">Naar de case</a>
+
+    <header class="top">
+      <a class="name" href="/"><img src="/logo.svg" alt="" width="40" height="40" />Jonas Kuiler</a>
+      <a data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="hook">
+          <span class="now">
+            <span class="line"><span>Eerst meten,</span></span>
+            <span class="line"><span>dan maken.</span></span>
+          </span>
+          <span class="then">Je scan en je schuifmaat controleren elkaar.</span>
+        </h1>
+        <p class="lead">
+          TrueSize is een iPhone-app die je helpt een echt voorwerp goed op te meten, zodat wat je
+          daarna maakt ook past. Een eigen project, nog in ontwikkeling.
+        </p>
+        <p class="cta">
+          <span class="note">Case · 2026 · iPhone-app in ontwikkeling, met een werkend prototype.</span>
+        </p>
+      </section>
+
+      <div class="ground">
+        <section class="way" id="verloop" aria-labelledby="flow">
+          <h2 class="title" id="flow" data-reveal>Zo werkt het</h2>
+          <p class="intro">
+            Een telefoonscan is goed in vorm, niet in maat. Een paar handmetingen maken het
+            verschil.
+          </p>
+          <ol class="steps">
+            <li data-reveal>
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Foto met een bankpas</h3>
+              <p class="meta">De pas is de maatstaf</p>
+              <p>
+                Je legt een bankpas naast het voorwerp en maakt een foto. Elke bankpas is even
+                groot, dus de app weet hoe groot de rest is.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">2</span>
+              <h3>De app wijst, jij meet</h3>
+              <p class="meta">Met een schuifmaat</p>
+              <p>
+                De app zegt waar de schuifmaat moet. De camera leest het display van de schuifmaat
+                af, je hoeft niets over te typen.
+              </p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">3</span>
+              <h3>Twee bronnen, één maat</h3>
+              <p class="meta">“De foto zegt ongeveer 76 mm”</p>
+              <p>
+                Meet je 80,00 mm terwijl de foto 76 mm zegt, dan waarschuwt de app. Je eindigt
+                met een lijst maten, elk met een marge en waar hij vandaan komt.
+              </p>
+            </li>
+          </ol>
+          <p class="after">
+            Voor voorwerpen die je rondom wilt vastleggen is er een 3D-scan: negen plekken om het
+            voorwerp heen, steeds één aanwijzing. Daarna ontwerp je verder in Claude of in CAD.
+          </p>
+        </section>
+
+        <!-- Beeld: hier komen schermen van de app, zodra die er zijn. -->
+
+        <section class="way kit" aria-labelledby="kit">
+          <h2 class="title" id="kit" data-reveal>Wat erin zit</h2>
+          <div class="cols">
+            <dl class="specs" data-reveal>
+              <dt>In de app</dt>
+              <dd>Opmeten met foto, bankpas en schuifmaat</dd>
+              <dd>3D-scan in negen stappen, op iPhones met LiDAR</dd>
+              <dd>Bij elke maat de marge en de herkomst</dd>
+              <dd>Nederlands en Engels</dd>
+            </dl>
+            <dl class="specs" data-reveal>
+              <dt>Onder de motorkap</dt>
+              <dd>Swift 6 en SwiftUI, vanaf iOS 26</dd>
+              <dd>ARKit, RealityKit en Object Capture op het toestel</dd>
+              <dd>Eigen beeldherkenning voor de randen van de bankpas en de cijfers van de schuifmaat</dd>
+              <dd>Een rekenlaag die per meting fout en bron bewaart en tegenspraak meldt</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="way" aria-labelledby="snags">
+          <h2 class="title" id="snags" data-reveal>Waar het schuurde</h2>
+          <p class="intro">De app is onderweg van koers veranderd. Dit kwam ik tegen.</p>
+          <ul class="snags">
+            <li data-reveal>
+              <h3>Van ontwerpen naar meten</h3>
+              <p>
+                TrueSize begon als app die zelf printbare onderdelen ontwierp. Toen AI-assistenten
+                dat ook gingen doen, koos ik voor wat nog ontbrak: maten die kloppen.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Een sjabloon per onderdeel schaalt niet</h3>
+              <p>
+                Voor elk soort onderdeel een eigen sjabloon hield geen stand. De nieuwe aanpak
+                begint bij het voorwerp dat er al is.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Een scan zonder einde</h3>
+              <p>
+                Ik maakte vijftig foto’s zonder te weten of het klaar was. Nu zijn het negen
+                plekken, met één aanwijzing tegelijk.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Cijfers op een schuifmaat</h3>
+              <p>
+                De tekstherkenning van Apple las 1 van de 19 testfoto’s goed. Een eigen lezer
+                haalt er 8 en geeft bij twijfel niets.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Lichte pas op een licht werkblad</h3>
+              <p>
+                De eerste echte foto’s mislukten: de bankpas viel weg tegen het blad. Daar werk
+                ik nu aan.
+              </p>
+            </li>
+            <li data-reveal>
+              <h3>Het logo in 22 rondes</h3>
+              <p>Het werd een kubus in twee helften die in elkaar passen, met maatlijnen.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="say" aria-labelledby="who-did">
+          <h2 id="who-did" data-reveal>Wie deed wat</h2>
+          <p class="big" data-fill>
+            Het idee, de koers en de keuzes zijn van mij. Ik test elke versie op mijn eigen
+            iPhone. Claude schrijft de code.
+          </p>
+          <p class="lead">
+            Ook de schermen, de logovarianten, het onderzoek en de tests werkt Claude uit. Ik
+            bepaal wat blijft en wat weg moet, en ik merk in het echt wat niet werkt. Zo werk ik
+            in 2026: AI doet het maakwerk, ik zorg dat het in de echte wereld klopt.
+          </p>
+        </section>
+
+        <section class="way" aria-labelledby="result">
+          <h2 class="title" id="result" data-reveal>Waar het nu staat</h2>
+          <ul class="figures">
+            <li data-reveal>
+              <b>10</b><span>millimeter zit een iPhone-scan er al snel naast. Daar begon het mee</span>
+            </li>
+            <li data-reveal><b>9</b><span>plekken om het voorwerp, één aanwijzing tegelijk</span></li>
+            <li data-reveal>
+              <b>0</b><span>maten fout afgelezen in 19 testfoto’s. Bij twijfel geeft de lezer niets</span>
+            </li>
+          </ul>
+          <p class="after">
+            Begonnen in december 2026 en nog volop in ontwikkeling. Ik gebruik een testversie op
+            mijn eigen iPhone. De app staat nog niet in de App Store.
+          </p>
+          <p class="after">
+            Die 10 millimeter komt uit onderzoek naar de LiDAR van de iPhone, bij voorwerpen
+            groter dan 10 centimeter (Luetzenburg e.a., Scientific Reports, 2021). De andere
+            cijfers zijn uit mijn eigen tests.
+          </p>
+        </section>
+      </div>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="mail" id="contact-title">Wat wil jij laten bouwen?</h2>
+        <p class="next">
+          Heb je een idee voor een app die in de echte wereld moet werken? Beschrijf het in drie
+          zinnen. Ik reageer binnen één werkdag.
+        </p>
+        <p class="cta">
+          <a class="btn" data-chat="idee" href="mailto:mail@jonaskuiler.com?subject=Mijn%20idee">Beschrijf je idee</a>
+          <a class="alt" href="/">Terug naar al mijn werk</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="legal" id="legal"></footer>
+
+    <script>
+      // Company details are added in the browser, as on the homepage,
+      // so they stay out of the page source.
+      document.getElementById("legal").textContent =
+        "JONAS KUILER SOFTWARE DEVELOPMENT - ZANDVOORTWEG 132A, 3741BJ, BAARN - " +
+        "MAIL@JONASKUILER.COM - KVK:83410260 - BTW-ID:NL003817175B85";
+    </script>
+
+    <button type="button" class="chat-resume" data-chat-resume hidden>
+      <img src="/jonas-480.jpg" alt="" width="32" height="32" />
+      <span><span data-chat-new aria-live="polite"></span>Je gesprek met Jonas</span>
+    </button>
+
+    <script src="/main.js" defer></script>
+  </body>
+</html>
