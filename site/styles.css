@@ -1752,6 +1752,25 @@ ul {
   text-decoration: none;
 }
 
+/* The whole row is the link. The title must not be moved with a transform
+   here: a transformed title would shrink the link back to the title alone,
+   and the rest of the row would stop taking a click while you point at it. */
+.index .case h3,
+.index .case:hover h3 {
+  transform: none;
+  transition: padding-left 0.7s var(--ease);
+}
+
+.index .case {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .index .case:hover h3 {
+    padding-left: 0.18em;
+  }
+}
+
 /* The whole row is the link. */
 .index .case h3 a::after {
   content: "";
@@ -1814,9 +1833,9 @@ ul {
 
 /* Phones: once the hero is behind you, the header's button comes back as a bar
    along the bottom. It leaves again at the contact section, which has its own
-   button (main.js sets .bar). The chat window opens on top of it. */
+   button (main.js sets .docked). The chat window opens on top of it. */
 @media (max-width: 59.99em) {
-  .bar .top::after {
+  .docked .top::after {
     content: "";
     position: fixed;
     inset: auto 0 0;
@@ -1827,8 +1846,8 @@ ul {
     backdrop-filter: blur(14px);
   }
 
-  .bar .top a[data-chat],
-  .bar .top a[data-chat]:hover {
+  .docked .top a[data-chat],
+  .docked .top a[data-chat]:hover {
     position: fixed;
     left: var(--edge);
     right: var(--edge);
@@ -1842,7 +1861,7 @@ ul {
     color: #07070c;
   }
 
-  .bar .top a[data-chat]::after {
+  .docked .top a[data-chat]::after {
     content: "";
     flex: none;
     width: 2.25rem;
@@ -1851,17 +1870,17 @@ ul {
   }
 
   /* The step counter and a running conversation move up, clear of the bar. */
-  .bar .meter {
+  .docked .meter {
     bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
-  .bar .chat-resume {
+  .docked .chat-resume {
     bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bar .top::after,
-    .bar .top a[data-chat] {
+    .docked .top::after,
+    .docked .top a[data-chat] {
       animation: bar-in 0.4s var(--ease) backwards;
     }
   }

@@ -43,7 +43,7 @@
       const h = window.innerHeight;
       root.classList.toggle("scrolled", window.scrollY > 24);
       root.classList.toggle(
-        "bar",
+        "docked",
         window.scrollY > h * 0.6 && !(end && end.getBoundingClientRect().top < h * 0.75),
       );
     };
@@ -842,6 +842,28 @@
       { rootMargin: "0px 0px -12% 0px" },
     );
     reveals.forEach((el) => seen.observe(el));
+
+    // A safety net: whatever is on screen or already passed is shown, also
+    // when the observer above is late or never reports. Nothing stays hidden.
+    let checking = false;
+    const catchUp = () => {
+      checking = false;
+      const h = window.innerHeight;
+      reveals.forEach((el) => {
+        if (!el.classList.contains("in") && el.getBoundingClientRect().top < h * 0.9) {
+          el.classList.add("in");
+          seen.unobserve(el);
+        }
+      });
+    };
+    const later = () => {
+      if (checking) return;
+      checking = true;
+      setTimeout(catchUp, 250);
+    };
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    later();
   } else {
     reveals.forEach((el) => el.classList.add("in"));
   }
