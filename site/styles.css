@@ -992,16 +992,118 @@ ul {
   color: var(--dim);
 }
 
+/* Footer: who I am, where to go, how to reach me, and the company details
+   as a small table. Filled in by main.js. */
 .legal {
   position: relative;
-  padding: 2rem var(--gutter) 2.5rem;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 2rem;
   border-top: 1px solid var(--rule);
   background: var(--ground);
   color: var(--dim);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   min-height: 5.5rem;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.foot-id,
+.foot > :last-child {
+  grid-column: 1 / -1;
+}
+
+.foot-id .name {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.foot-id p {
+  max-width: 17rem;
+  margin-top: 1rem;
+}
+
+.foot h2 {
+  margin-bottom: 0.9rem;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.foot ul {
+  padding: 0;
+  list-style: none;
+}
+
+.foot li + li {
+  margin-top: 0.45rem;
+}
+
+.legal a:not(.name) {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--amber), var(--amber)) left bottom / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+
+.legal a:not(.name):hover,
+.legal a:not(.name):focus-visible {
+  color: var(--ink);
+  background-size: 100% 1px;
+}
+
+.foot address {
+  font-style: normal;
+}
+
+.foot dl {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.9rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.foot dl div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.foot dt {
+  width: 2.5rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.foot dd {
+  margin: 0;
+}
+
+.foot-end {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 48em) {
+  .foot {
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .foot-id,
+  .foot > :last-child {
+    grid-column: auto;
+  }
 }
 
 /* Your own count, bottom left. A plate: navy face, 1px edge, square corners. */
@@ -1863,5 +1965,63 @@ ul {
 @keyframes bar-in {
   from {
     transform: translateY(6rem);
+  }
+}
+
+/* Cases on the homepage: the same rows as the index, smaller, two across. */
+.work.short {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.short .title {
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 8vw, 7.5rem);
+  line-height: 0.92;
+}
+
+.short .intro {
+  max-width: var(--measure);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  color: var(--dim);
+}
+
+.short .cases {
+  display: grid;
+  border-bottom: 0;
+}
+
+.short .case {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.75rem 0 2.25rem;
+}
+
+.short .case h3 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.short .go {
+  margin-top: 0.75rem;
+}
+
+.short .all {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 700;
+}
+
+.short .all a {
+  color: var(--ink);
+}
+
+.short .all a:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 48em) {
+  .short .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
   }
 }
