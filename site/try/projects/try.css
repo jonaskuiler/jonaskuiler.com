@@ -1,0 +1,10 @@
+/* Shared by every variant under /try/: a light theme and the trial pill. Not part of the live site. */
+:root{color-scheme:dark;--surface:#0f1233;--pill:#161a44}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--ground:#f5f5fb;--ink:#0b0e2a;--dim:#4b5382;--rule:rgba(11,14,42,.2);--pink:#cf0f77;--surface:#e9eaf6;--pill:#fff}}
+:root[data-theme=light]{color-scheme:light;--ground:#f5f5fb;--ink:#0b0e2a;--dim:#4b5382;--rule:rgba(11,14,42,.2);--pink:#cf0f77;--surface:#e9eaf6;--pill:#fff}
+.section.wide{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.trybar{position:fixed;right:.75rem;bottom:.75rem;z-index:5;display:flex;align-items:center;gap:.6rem;padding:.35rem .4rem .35rem .85rem;font-size:.8125rem;font-weight:700;line-height:1;color:var(--ink);background:var(--pill);border:1px solid var(--rule);border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
+.trybar a{color:inherit;text-decoration:none}.trybar a:hover{color:var(--pink)}
+.trybar button{font:inherit;color:var(--ground);background:var(--ink);border:0;border-radius:999px;padding:.5rem .75rem;cursor:pointer}
+.legal{padding-bottom:4.5rem}
+@media print{.trybar{display:none}}
