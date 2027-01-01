@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-mailhandtekening · Jonas Kuiler</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#07070c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: "Golos Text";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: swap;
+        src: url("/fonts/golos-text-latin.woff2") format("woff2");
+      }
+      :root {
+        --ground: #07070c;
+        --ink: #fff;
+        --dim: #b9b9c9;
+        --amber: #ff8a1f;
+        --gold: #ffd36b;
+        --cyan: #22d4ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ground);
+        color: var(--ink);
+        font: 400 1rem/1.5 "Golos Text", Arial, sans-serif;
+        padding: clamp(24px, 6vw, 72px) clamp(20px, 4.5vw, 72px);
+      }
+      main {
+        max-width: 40rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        line-height: 1.1;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        color: var(--dim);
+      }
+      .sheet {
+        background: #fff;
+        padding: 28px 24px;
+        margin: 0 0 1.5rem;
+        overflow-x: auto;
+      }
+      button {
+        font: inherit;
+        font-weight: 700;
+        color: #000;
+        background: linear-gradient(90deg, var(--amber), var(--gold));
+        border: 0;
+        padding: 0.9rem 1.4rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: linear-gradient(90deg, var(--gold), var(--cyan));
+      }
+      button:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 3px;
+      }
+      [role="status"] {
+        display: inline-block;
+        margin-left: 1rem;
+        color: var(--gold);
+      }
+      ol {
+        margin: 2rem 0 0;
+        padding-left: 1.25rem;
+        color: var(--dim);
+      }
+      li {
+        margin-bottom: 0.4rem;
+      }
+      strong {
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>E-mailhandtekening</h1>
+      <p>Kopieer hem hier en plak hem in Gmail.</p>
+
+      <div class="sheet">
+        <div id="signature">
+          <!-- Everything inside this block is what lands in Gmail: tables and inline styles only. -->
+          <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Golos Text',Arial,Helvetica,sans-serif;color:#07070c;">
+            <tr>
+              <td valign="middle" style="padding:0 14px 0 0;">
+                <a href="https://www.jonaskuiler.com" style="text-decoration:none;"><img src="https://www.jonaskuiler.com/handtekening/jk.png" width="56" height="56" alt="JK" style="display:block;border:0;width:56px;height:56px;" /></a>
+              </td>
+              <td valign="middle" style="padding:0;">
+                <div style="font-size:16px;line-height:20px;font-weight:bold;color:#07070c;">Jonas Kuiler</div>
+                <div style="font-size:13px;line-height:18px;color:#55556a;">Apps en AI voor de echte wereld</div>
+                <div style="font-size:13px;line-height:18px;"><a href="https://www.jonaskuiler.com" style="color:#07070c;font-weight:bold;text-decoration:none;">jonaskuiler.com</a></div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:12px 0 0 0;">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">
+                  <tr>
+                    <td width="50%" height="4" bgcolor="#ff8a1f" style="height:4px;font-size:0;line-height:0;background-color:#ff8a1f;">&nbsp;</td>
+                    <td width="30%" height="4" bgcolor="#ffd36b" style="height:4px;font-size:0;line-height:0;background-color:#ffd36b;">&nbsp;</td>
+                    <td width="20%" height="4" bgcolor="#22d4ff" style="height:4px;font-size:0;line-height:0;background-color:#22d4ff;">&nbsp;</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <button type="button" id="copy">Kopieer handtekening</button>
+      <span role="status" id="status"></span>
+
+      <ol>
+        <li>Klik op <strong>Kopieer handtekening</strong>.</li>
+        <li>Open in Gmail <strong>Instellingen</strong>, <strong>Alle instellingen bekijken</strong>, en ga op het tabblad Algemeen naar <strong>Handtekening</strong>.</li>
+        <li>Maak een nieuwe handtekening, plak, en klik onderaan op <strong>Wijzigingen opslaan</strong>.</li>
+      </ol>
+    </main>
+
+    <script>
+      const block = document.getElementById("signature");
+      const status = document.getElementById("status");
+
+      function selectBlock() {
+        const range = document.createRange();
+        range.selectNodeContents(block);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+
+      document.getElementById("copy").addEventListener("click", async () => {
+        const html = block.innerHTML.replace(/<!--[\s\S]*?-->/g, "").trim();
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": new Blob([html], { type: "text/html" }),
+              "text/plain": new Blob([block.innerText.trim()], { type: "text/plain" }),
+            }),
+          ]);
+          status.textContent = "Gekopieerd. Plak hem in Gmail.";
+        } catch {
+          // Older browsers: copy the selection instead.
+          selectBlock();
+          const done = document.execCommand("copy");
+          status.textContent = done
+            ? "Gekopieerd. Plak hem in Gmail."
+            : "Geselecteerd. Kopieer met Cmd+C of Ctrl+C.";
+        }
+      });
+    </script>
+  </body>
+</html>
